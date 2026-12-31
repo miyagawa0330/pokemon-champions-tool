@@ -24,15 +24,16 @@ def exercise(browser, url, viewport):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('requestfailed', lambda r: failed.append(r.url))
     page.set_default_timeout(10000)
+    page.clock.set_fixed_time('2027-01-01T01:00:00+09:00')
     page.goto(url, wait_until='load')
     expect(page).to_have_title('ポケモンチャンピオンズ検索ツール')
     assert page.locator('.tab-btn').count() == 5
-    assert page.locator('#pokemonNames option').count() == 351
-    assert page.locator('#moveNames option').count() == 515
+    assert page.locator('#pokemonNames option').count() == 383
+    assert page.locator('#moveNames option').count() == 525
     assert page.locator('#typeSelect option').count() == 18
-    expect(page.locator('#dataNotice')).to_contain_text('現レギュレーションと適用期間：未確認')
-    expect(page.locator('#dataNotice')).to_contain_text('現環境への対応確認は未完了')
-    expect(page.locator('#dataNotice')).to_contain_text('2026-10-12')
+    expect(page.locator('#dataNotice')).to_contain_text('M-D　適用中')
+    expect(page.locator('#dataNotice')).to_contain_text('2026/12/02 11:00〜2027/03/03 10:59')
+    expect(page.locator('#dataNotice')).to_contain_text('2027-01-01')
     snapshots = {}
 
     def snapshot(key, result=None):
@@ -51,15 +52,25 @@ def exercise(browser, url, viewport):
     page.locator('#searchBtn').click()
     expect(page.locator('#searchResult .poke-name').first).to_have_text('ゲンガー')
     expect(page.locator('#searchResult')).to_contain_text('500')
-    expect(page.locator('#searchResult')).to_contain_text('現レギュレーションでの利用可否：未確認')
+    expect(page.locator('#searchResult')).to_contain_text('参加可能')
     snapshot('search', '#searchResult')
 
     page.locator('#searchName').fill('メガセグレイブ')
     page.locator('h1').click()
     page.locator('#searchBtn').click()
     expect(page.locator('#searchResult .poke-name')).to_have_text('メガセグレイブ')
-    expect(page.locator('#searchResult')).to_contain_text('二次資料を照合して追加した参考データ')
-    expect(page.locator('#searchResult')).to_contain_text('未確認')
+    expect(page.locator('#searchResult')).to_contain_text('セグレイブナイト')
+    page.locator('#searchName').fill('めがひーどらん')
+    page.locator('#searchName').press('Enter')
+    expect(page.locator('#searchResult')).to_contain_text('ヒードラナイト')
+    expect(page.locator('#searchResult')).to_contain_text('みずがため')
+    page.locator('#searchResult summary').click()
+    expect(page.locator('#searchResult details p')).to_be_visible()
+    expect(page.locator('#searchResult details p')).to_contain_text('マグマストーム')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.locator('#searchName').fill('メガシャリタツ')
+    page.locator('#searchName').press('Enter')
+    expect(page.locator('#searchResult .poke-name')).to_have_count(3)
 
     page.locator('#searchName').fill('ﾒｶﾞﾘｻﾞｰﾄﾞﾝＸ')
     page.locator('#searchName').press('Enter')
@@ -99,7 +110,7 @@ def exercise(browser, url, viewport):
     page.locator('#moveName').fill('１０まんボルト')
     page.locator('h1').click()
     page.locator('#damageBtn').click()
-    expect(page.locator('#damageResult .damage-output')).to_have_text('70.3%〜83.2%')
+    expect(page.locator('#damageResult .damage-output')).to_have_text('67.3%〜83.2%')
     expect(page.locator('#damageResult')).to_contain_text('簡易計算の目安')
     expect(page.locator('#damageResult')).to_contain_text('特性・道具・天候')
     snapshot('damage', '#damageResult')
@@ -116,12 +127,22 @@ def exercise(browser, url, viewport):
 
     page.locator('#attackerName').fill('ピカチュウ')
     page.locator('#defenderName').fill('ガブリアス')
-    for name, message in [('でんじは', '変化技'), ('ロックブラスト', '連続攻撃'), ('きりさく', '未確認')]:
+    for name, message in [('でんじは', '変化技'), ('ロックブラスト', '連続攻撃'), ('ドラゴンエナジー', '変動威力'), ('ツタこんぼう', '参考技')]:
         page.locator('#moveName').fill(name)
         page.locator('h1').click()
         page.locator('#damageBtn').click()
         expect(page.locator('#damageResult .error')).to_contain_text(message)
         assert page.locator('#damageResult .damage-output').count() == 0
+
+    page.locator('#moveName').fill('マグマストーム')
+    page.locator('h1').click()
+    page.locator('#damageBtn').click()
+    expect(page.locator('#damageResult .error')).to_contain_text('習得技にない')
+    page.locator('#attackerName').fill('メガヒードラン')
+    page.locator('h1').click()
+    page.locator('#damageBtn').click()
+    expect(page.locator('#damageResult .error')).to_have_count(0)
+    expect(page.locator('#damageResult .damage-output')).to_be_visible()
 
     page.locator('[data-tab="moveSearch"]').click()
     page.locator('#moveSearchName').fill('しゃどーぼーる')
@@ -132,11 +153,17 @@ def exercise(browser, url, viewport):
     page.locator('#moveSearchName').fill('スターアサルト')
     page.locator('h1').click()
     page.locator('#moveSearchBtn').click()
-    expect(page.locator('#moveSearchResult')).to_contain_text('現在の威力は未確認')
-    expect(page.locator('#moveSearchResult')).to_contain_text('計算対象外')
+    expect(page.locator('#moveSearchResult')).to_contain_text('170')
+    expect(page.locator('#moveSearchResult')).to_contain_text('M-Dの習得あり')
+    page.locator('#moveSearchName').fill('はたく')
+    page.locator('#moveSearchName').press('Enter')
+    expect(page.locator('#moveSearchResult')).to_contain_text('なし（参考技）')
     page.locator('#moveSearchName').fill('存在しない技')
     page.locator('#moveSearchBtn').click()
     expect(page.locator('#moveSearchResult .error')).to_contain_text('見つかりませんでした')
+    page.clock.set_fixed_time('2027-03-03T11:00:00+09:00')
+    page.reload()
+    expect(page.locator('#dataNotice')).to_contain_text('保存版（現行ルールは未確認）')
     assert not errors, errors
     assert not failed, failed
     page.close()
@@ -160,7 +187,7 @@ with sync_playwright() as p:
         viewport = {'width': width, 'height': height}
         current = exercise(browser, ((ROOT / 'index.html').as_uri() if args.file else base_url + '/index.html'), viewport)
         assert len(current) == 7
-        print(f'PASS: {width}px, all five features, new data, unverified status, calculation limits, no JavaScript/resource errors', flush=True)
+        print(f'PASS: {width}px, all five features, M-D data, expiry, calculation limits, no JavaScript/resource errors', flush=True)
     if args.url:
         exercise(browser, args.url, {'width': 1280, 'height': 900})
         print('PASS: HTTP startup and all five features', flush=True)

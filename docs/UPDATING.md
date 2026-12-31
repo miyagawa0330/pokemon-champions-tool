@@ -4,7 +4,7 @@
 
 1. フォルダを複製するか、Gitで変更前を保存します。`originals` の原本は編集しません。
 2. ポケモンは `data/pokemon.js`、技は `data/moves.js` を編集します。
-3. `data/settings.js` の確認日・出典を更新します。レギュレーションを変えるときは対象データも合わせて確認します。
+3. `data/review.js` に確認日・出典・適用期間・公式IDを保存し、`data/learnsets.js` の習得技と画面の説明、検証資料も更新します。終了時刻は最終分の次の分を指定します。`data/settings.js` の原本記録はそのまま残します。
 4. 自動検証を実行し、ブラウザーでも該当する機能を操作します。
 5. `CHANGELOG.md` に変更日・内容・確認結果を書き、Gitで保存します。
 
@@ -31,10 +31,10 @@
 
 ```sh
 git status
-node --test tests/core.test.js tests/update.test.js
+node --test tests/core.test.js tests/update.test.js tests/damage.test.js tests/learnsets.test.js
 git diff
 # 意図したファイルだけを指定して保存する例
-git add data/pokemon.js data/settings.js CHANGELOG.md
+git add data/pokemon.js data/review.js CHANGELOG.md
 git commit -m "データ更新: 更新内容を書く"
 ```
 

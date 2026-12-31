@@ -1,7 +1,7 @@
 // 画面の表示と操作。検索・計算は別ファイルの処理を呼びます。
 (function () {
   "use strict";
-  const { normalize, getPokemonByExactName, searchPokemonByName, getMoveByExactName, searchMoveByName, classifyPokemonDefense, classifyValues, getMovePower, getDamageUnsupportedReason, calculateDamagePercent, getRegulationAvailability, getRecordReview } = window.PokemonTool;
+  const { normalize, getPokemonByExactName, searchPokemonByName, getMoveByExactName, searchMoveByName, classifyPokemonDefense, classifyValues, getMovePower, getDamageUnsupportedReason, calculateDamagePercent, getRegulationAvailability, getRecordReview, getLearnset, isRegulationActive, getDamageMoveType } = window.PokemonTool;
     const DATA = window.PokemonAppData;
     const POKEMON = DATA.pokemon;
     const TYPE_CHART_DEFENSE = DATA.typeChartDefense;
@@ -17,6 +17,9 @@
     };
 
     const SPECIAL_RULE_LABEL = {
+      freeze_dry: 'みずには効果抜群として相性を計算します。',
+      flying_press: 'かくとうとひこうの相性を掛け合わせます。',
+      always_crit: '必ず急所に当たる前提で計算します。',
       acrobatics: '道具なし前提で、ダメージ計算では威力2倍として扱います。',
       defense_attack: 'ダメージ計算では、攻撃側の「ぼうぎょ」を攻撃能力として扱います。',
       target_attack: 'ダメージ計算では、防御側の「こうげき」を攻撃能力として扱います。',
@@ -41,20 +44,36 @@
       return pokemon.type2 ? `${pokemon.type1} / ${pokemon.type2}` : pokemon.type1;
     }
 
+    const rule = DATA.review.current_regulation;
+    const formatJst = new Intl.DateTimeFormat('ja-JP', {
+      timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
     function populateInputs() {
-      document.querySelector('.badge').textContent = `${POKEMON.length}体 / 技${MOVES.length}種`;
+      const moveCount = MOVES.filter(m => getRecordReview('moves', m.name).current_eligibility === 'learnable').length;
+      document.querySelector('.badge').textContent = `${POKEMON.length}件 / 習得技${moveCount}種`;
       const review = DATA.review;
-      const rule = review.current_regulation;
+      const status = isRegulationActive() ? '適用中' : '保存版（現行ルールは未確認）';
+      const period = rule.starts_at && rule.ends_at ? `${formatJst.format(Date.parse(rule.starts_at))}〜${formatJst.format(Date.parse(rule.ends_at) - 60000)}` : '期間未確認';
+      const sources = [
+        ['md-rule', '公式ルール'], ['md-roster', '参加できるポケモン'], ['md-items', '持ち物'],
+        ['md-adjustments', '公式の変更点'], ['md-utc', '適用日時（UTC）'],
+        ['md-yakkun', 'ポケモン徹底攻略'], ['md-gamewith', 'GameWith'], ['md-learnsets', 'Pokémon Showdown']
+      ].map(([name, title]) => {
+        const source = review.source_documents.find(v => v.name === name);
+        if (!source) return '';
+        return `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${title}</a>`;
+      });
       document.getElementById('dataNotice').innerHTML = `
-        <strong>現レギュレーションと適用期間：未確認</strong>
-        <p>現環境への対応確認は未完了です。表示データはv7の保存データと、二次資料を照合した参考データです。現在使えるポケモンを断定する一覧ではありません。</p>
-        <p class="mini">資料の照合日：${escapeHtml(review.secondary_checked_at)}（日本時間）／v7原本の記載：M-B・2026-07-07。二次資料には${escapeHtml(rule.candidate_id)}の登録がありますが、公式の適用期間は未確認です。</p>
-        <details><summary>確認できたこと・出典を見る</summary>
-          <p>ポケモンの名前・タイプ・種族値、登録した特性名や技の分類をPokémon ShowdownとPokéAPIで照合しています。新しく加えた情報も、現ゲームの公式確認ができたことを意味しません。効果の詳細や現レギュレーションの利用可否には未確認項目があります。</p>
-          <p><a href="https://github.com/smogon/pokemon-showdown/tree/942cda71d14bf0618bd57991708a2e2734b6daba/data/mods/champions" target="_blank" rel="noopener noreferrer">Pokémon Showdown：Championsの資料</a> ／ <a href="https://github.com/PokeAPI/pokeapi/tree/c80757193bd0889054e36f4209762360bdaa4b95/data/v2/csv" target="_blank" rel="noopener noreferrer">PokéAPI：名前・タイプ・種族値など</a></p>
-          <p>公式情報の内容は今回まだ取得できていません。現レギュレーション名、開始・終了日時、対象ポケモンの確定は保留しています。</p>
+        <strong>ランクバトル　${escapeHtml(rule.id)}　${status}</strong>
+        <p>${period}（日本時間）／${rule.formats.join('・')}</p>
+        <details><summary>対象・変更点と出典を見る</summary>
+          <p>公式一覧は${rule.roster_count}枠。検索では羽の色や対戦中の姿、メガシンカを分けて表示します。メガシンカは1対戦に1回です。</p>
+          <p>新たにラティアス・ラティオス・ヒードラン・シャリタツがメガシンカできます。きずなへんげのゲッコウガも参加できます。</p>
+          <p>習得技は攻略資料を照合しました。過去の参考技${MOVES.length - moveCount}種も技検索に残しています。効果は概要で、一部は旧版の説明です。</p>
+          <p>確認日 ${escapeHtml(review.secondary_checked_at)}（日本時間）<br>${sources.filter(Boolean).join(' ／ ')}</p>
         </details>`;
-      document.querySelector('.footer-note').textContent = `簡易計算の目安：Lv.${SETTINGS.level} / 個体値${SETTINGS.iv}相当 / 参照能力の能力ポイント${SETTINGS.sp}相当。性格・特性・道具などの補正なし。資料照合日：${review.secondary_checked_at}。現レギュレーション対応は未確認。`;
+      document.querySelector('.footer-note').textContent = `簡易計算の目安　Lv.${SETTINGS.level} / 個体値${SETTINGS.iv}相当 / 参照能力の能力ポイント${SETTINGS.sp}相当。性格・特性・道具などの補正なし。資料照合日 ${review.secondary_checked_at}。`;
       const pokemonList = document.getElementById('pokemonNames');
       const moveList = document.getElementById('moveNames');
       pokemonList.innerHTML = POKEMON.map(p => `<option value="${escapeHtml(p.name)}"></option>`).join('');
@@ -84,25 +103,35 @@
           <div class="poke-name">${escapeHtml(pokemon.name)}</div>
           <div class="types">${typeHtml}</div>
         </div>
-        ${renderReviewLabel('pokemon', pokemon.name)}
+        ${renderReviewLabel(pokemon.name)}
         <p><strong>特性:</strong> ${escapeHtml(pokemon.abilities_all || '未登録')}</p>
-        <p class="mini">特性の効果詳細（現ゲームでは未確認）: ${escapeHtml(pokemon.abilities_description_all || '未確認')}</p>
+        <p class="mini">特性の概要　 ${escapeHtml(pokemon.abilities_description_all || '未確認')}</p>
         <table class="stats">
           <tr><th>HP</th><td>${pokemon.hp}</td><th>こうげき</th><td>${pokemon.attack}</td></tr>
           <tr><th>ぼうぎょ</th><td>${pokemon.defense}</td><th>とくこう</th><td>${pokemon.sp_attack}</td></tr>
           <tr><th>とくぼう</th><td>${pokemon.sp_defense}</td><th>すばやさ</th><td>${pokemon.speed}</td></tr>
           <tr><th>合計</th><td colspan="3">${total}</td></tr>
         </table>
+        ${renderLearnset(pokemon.name)}
         ${renderPokemonTypeMatchup(pokemon)}
       </div>`;
     }
 
-    function renderReviewLabel(kind, name) {
-      const review = getRecordReview(kind, name);
-      const origin = review.origin === 'secondary_reference' ? '二次資料を照合して追加した参考データ' : 'v7保存データ（元ファイルに記載）';
-      const availability = kind === 'pokemon' ? getRegulationAvailability(name) : 'unverified';
-      const label = availability === 'available' ? '利用可能（公式の対象リストで確認）' : availability === 'unavailable' ? '対象外（公式の対象リストで確認）' : '未確認';
-      return `<p class="review-label">${escapeHtml(origin)}<br>現レギュレーションでの利用可否：${escapeHtml(label)}</p>`;
+    function renderReviewLabel(name) {
+      const review = getRecordReview('pokemon', name);
+      const availability = getRegulationAvailability(name);
+      let label = '参加可能';
+      if (review.mega_stone) label = `${review.base_form}に${review.mega_stone}を持たせてメガシンカ`;
+      else if (review.base_form) label = `${review.base_form}から対戦中に変化`;
+      if (availability === 'unavailable') label = '対象外';
+      if (availability === 'unverified') label += '（保存版・現行は未確認）';
+      return `<p class="review-label">${escapeHtml(rule.id)} ／ ${escapeHtml(name)}　${escapeHtml(label)}</p>`;
+    }
+
+    function renderLearnset(name) {
+      const moves = getLearnset(name);
+      return `<details class="mini"><summary>${escapeHtml(rule.id)}で覚える技（${moves.length}種）</summary>
+        <p>${moves.map(escapeHtml).join(' ／ ')}</p></details>`;
     }
 
     function renderPokemonSearch() {
@@ -146,8 +175,8 @@
       }).join('') + `<tr><th>合計</th><td>${totalA}</td><td>${totalB}</td><td>${totalA===totalB ? '同じ' : totalA > totalB ? `${escapeHtml(a.name)} +${totalA-totalB}` : `${escapeHtml(b.name)} +${totalB-totalA}`}</td></tr>`;
       result.innerHTML = `<div class="result-card success">
         <div class="poke-name">${escapeHtml(a.name)} vs ${escapeHtml(b.name)}</div>
-        ${renderReviewLabel('pokemon', a.name)}
-        ${renderReviewLabel('pokemon', b.name)}
+        ${renderReviewLabel(a.name)}
+        ${renderReviewLabel(b.name)}
         <table class="stats">
           <tr><th>項目</th><th>${escapeHtml(a.name)}</th><th>${escapeHtml(b.name)}</th><th>比較</th></tr>
           ${body}
@@ -172,6 +201,12 @@
       result.innerHTML = `<div class="result-card success"><div class="poke-name">${escapeHtml(title)}</div><p class="mini">タイプ表のみの相性です。特性・道具による無効や軽減は反映しません。</p>${htmlGroups}</div>`;
     }
 
+    function damageNote(move) {
+      if (move.name === 'レイジングブル') return 'ケンタロスの姿に合わせて技タイプを切り替えます。';
+      if (move.name === 'オーラぐるま') return 'まんぷくもよう（でんき）で計算します。';
+      return SPECIAL_RULE_LABEL[move.special_rule];
+    }
+
     function renderDamage() {
       const attacker = getPokemonByExactName(document.getElementById('attackerName').value);
       const defender = getPokemonByExactName(document.getElementById('defenderName').value);
@@ -186,14 +221,19 @@
         result.innerHTML = renderError(unsupported);
         return;
       }
+      const note = damageNote(move);
+      const canLearn = getLearnset(attacker.name).includes(move.name);
+      const moveType = getDamageMoveType(attacker, move);
       const output = calculateDamagePercent(attacker, defender, move);
       if (!output) {
         result.innerHTML = renderError('この技はダメージ計算対象外です。');
         return;
       }
       result.innerHTML = `<div class="result-card success">
-        <p class="review-label">簡易計算の目安です。現ゲームの正確なダメージを保証しません。現レギュレーションでの利用可否は未確認です。</p>
-        <div class="mini">${escapeHtml(attacker.name)} → ${escapeHtml(defender.name)} / ${escapeHtml(move.name)}（${escapeHtml(move.type)}・${escapeHtml(CATEGORY_LABEL[move.category] || move.category)}・威力${output.power}）</div>
+        <p class="review-label">簡易計算の目安です。${escapeHtml(rule.id)}の習得技と照合しました。</p>
+        ${canLearn ? '' : '<p class="error">攻撃側の習得技にない組み合わせです。仮の計算結果を表示します。</p>'}
+        ${note ? `<p class="mini">${escapeHtml(note)}</p>` : ''}
+        <div class="mini">${escapeHtml(attacker.name)} → ${escapeHtml(defender.name)} / ${escapeHtml(move.name)}（${escapeHtml(moveType)}・${escapeHtml(CATEGORY_LABEL[move.category] || move.category)}・威力${output.power}）</div>
         <div class="damage-output">${output.min.toFixed(1)}%〜${output.max.toFixed(1)}%</div>
         <p class="mini">この仮定でHP以上になる乱数の割合（目安）: ${output.ohkoCount}/${output.rollCount}（${output.ohkoChance.toFixed(1)}%） / タイプ相性: ${output.typeMultiplier}倍</p>
         <p class="mini">計算条件: Lv.${SETTINGS.level} / 個体値${SETTINGS.iv}相当 / 能力ポイント${SETTINGS.sp}相当 / 性格・特性・道具・天候などの補正なし</p>
@@ -208,22 +248,25 @@
 
     function renderMoveCard(move) {
       const review = getRecordReview('moves', move.name);
-      const ruleText = move.category === 'status' ? '変化技のため計算対象外' : review.calculation_support === 'unsupported' ? `${review.unsupported_conditions.join('・')}は未対応。計算対象外です。` : (move.special_rule ? (SPECIAL_RULE_LABEL[move.special_rule] || move.special_rule) : '登録威力のみの簡易計算。特殊効果は反映しません。');
+      let ruleText = damageNote(move) || '登録威力のみの簡易計算。特殊効果は反映しません。';
+      if (move.category === 'status') ruleText = '変化技のため計算対象外';
+      if (review.calculation_support === 'unsupported') {
+        ruleText = `${review.unsupported_conditions.join('・')}のため計算対象外です。`;
+      }
       const calcPower = getMovePower(move);
-      const powerText = move.power == null ? (move.category === 'status' ? '—' : '未確認・通常の威力なし') : (calcPower != null && calcPower !== Number(move.power) ? `${move.power}（計算時 ${calcPower}）` : String(move.power));
+      const powerText = move.power == null ? (move.category === 'status' ? '—' : '固定威力なし') : (calcPower != null && calcPower !== Number(move.power) ? `${move.power}（計算時 ${calcPower}）` : String(move.power));
       return `<div class="result-card success">
         <div class="name-line">
           <div class="move-name">${escapeHtml(move.name)}</div>
           <div class="types"><span class="type-pill">${escapeHtml(move.type)}</span><span class="type-pill">${escapeHtml(CATEGORY_LABEL[move.category] || move.category)}</span></div>
         </div>
-        ${renderReviewLabel('moves', move.name)}
         <div class="move-meta">
           <div class="meta-box"><span class="meta-label">タイプ</span><span class="meta-value">${escapeHtml(move.type)}</span></div>
           <div class="meta-box"><span class="meta-label">分類</span><span class="meta-value">${escapeHtml(CATEGORY_LABEL[move.category] || move.category)}</span></div>
           <div class="meta-box"><span class="meta-label">威力</span><span class="meta-value">${escapeHtml(powerText)}</span></div>
-          <div class="meta-box"><span class="meta-label">現在の利用可否</span><span class="meta-value">未確認</span></div>
+          <div class="meta-box"><span class="meta-label">${escapeHtml(rule.id)}の習得</span><span class="meta-value">${review.current_eligibility === 'learnable' ? 'あり' : 'なし（参考技）'}</span></div>
         </div>
-        <p class="effect-text"><strong>効果説明（現行仕様は未確認）:</strong> ${escapeHtml(getMoveEffect(move))}</p>
+        <p class="effect-text"><strong>効果の概要${review.effect === 'champions_summary' ? '' : '（旧版の記述）'}　</strong> ${escapeHtml(getMoveEffect(move))}</p>
         ${review.power === 'source_difference' ? '<p class="review-label">資料の対象ゲーム・威力が異なるため、現在の威力は未確認です。推測せず計算対象外にしています。</p>' : ''}
         <p class="mini"><strong>計算上の備考:</strong> ${escapeHtml(ruleText)}</p>
       </div>`;
@@ -265,7 +308,7 @@
     function renderSuggestionButton(item, kind) {
       const title = kind === 'move' ? item.name : item.name;
       const sub = kind === 'move'
-        ? `${item.type} / ${CATEGORY_LABEL[item.category] || item.category} / 威力${item.power}`
+        ? `${item.type} / ${CATEGORY_LABEL[item.category] || item.category} / 威力${item.power ?? '—'}`
         : `${formatTypeText(item)} / ${item.abilities_all || '特性未登録'}`;
       return `<button type="button" class="suggestion-btn" data-name="${escapeHtml(title)}">${escapeHtml(title)}<span class="suggestion-sub">${escapeHtml(sub)}</span></button>`;
     }
