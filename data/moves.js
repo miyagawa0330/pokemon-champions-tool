@@ -1,4 +1,4 @@
-// v7保存データと二次資料で照合した参考技。確認できない威力はnull。
+// M-Dの習得技と過去の参考技。変化技・通常威力を持たない技はpowerがnull。
 window.PokemonAppData = window.PokemonAppData || {};
 Object.assign(window.PokemonAppData, {
   "moves": [
@@ -97,7 +97,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 90,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "アーマーキャノン",
@@ -145,7 +145,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 120,
       "aliases": [],
-      "effect": "外すか防がれると自分も大きな反動ダメージを受ける。一定確率でこんらん。"
+      "effect": "30%で相手をこんらんさせる。外すか防がれると自分の最大HPの半分を失う。"
     },
     {
       "name": "くちばしキャノン",
@@ -161,7 +161,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 120,
       "aliases": [],
-      "effect": ""
+      "effect": "きのみを食べた後に使える攻撃技。"
     },
     {
       "name": "しめつける",
@@ -185,7 +185,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 90,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。"
+      "effect": "与えたダメージの半分を回復する。"
     },
     {
       "name": "うらみつらみ",
@@ -298,7 +298,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 60,
       "aliases": [],
-      "effect": ""
+      "effect": "自分以外の全員を攻撃する。ダブルでは味方も巻き込む。"
     },
     {
       "name": "むしくい",
@@ -306,7 +306,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 60,
       "aliases": [],
-      "effect": "相手のきのみを奪って使うことがある。"
+      "effect": "持ち物がきのみの相手から奪って食べる。"
     },
     {
       "name": "むしのさざめき",
@@ -346,7 +346,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 130,
       "aliases": [],
-      "effect": "使用後、自分のほのおタイプがなくなる。"
+      "effect": "ほのおタイプのときだけ使え、攻撃後にほのおタイプを失う。自分のこおり状態も治す。"
     },
     {
       "name": "しっとのほのお",
@@ -485,7 +485,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "相手全体にダメージを与える。"
     },
     {
       "name": "あなをほる",
@@ -501,7 +501,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "一定確率でどく・まひ・ねむりのいずれかにする。"
+      "effect": "30%でどく・まひ・ねむりのいずれかにする。"
     },
     {
       "name": "ほうでん",
@@ -549,7 +549,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない切り技。"
     },
     {
       "name": "ドラゴンアロー",
@@ -565,7 +565,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 85,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "ドラゴンダイブ",
@@ -589,7 +589,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 75,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。パンチ技。"
+      "effect": "与えたダメージの半分を回復するパンチ技。"
     },
     {
       "name": "ドレインキッス",
@@ -597,7 +597,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 50,
       "aliases": [],
-      "effect": "与えたダメージの多めの割合を回復する。"
+      "effect": "与えたダメージの3/4を回復する。"
     },
     {
       "name": "ドリルくちばし",
@@ -605,7 +605,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "ドリルライナー",
@@ -645,7 +645,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 100,
       "aliases": [],
-      "effect": "全体攻撃。じめん定番高威力技。"
+      "effect": "自分以外の全員を攻撃する。地中の相手には威力が2倍。グラスフィールド上では半減する。"
     },
     {
       "name": "ぶきみなじゅもん",
@@ -653,7 +653,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "相手が最後に使った技のPPを減らす。"
+      "effect": "相手が最後に使った技のPPを3減らす音技。"
     },
     {
       "name": "エレクトロビーム",
@@ -725,7 +725,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": "自分が状態異常なら威力が2倍。やけどの物理低下も受けにくい。"
+      "effect": "自分がどく・もうどく・まひ・やけどなら威力が2倍。やけどによる物理ダメージの半減も受けない。"
     },
     {
       "name": "ねこだまし",
@@ -749,7 +749,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 50,
       "aliases": [],
-      "effect": "この技で相手を倒すと自分のこうげきが大きく上がる。"
+      "effect": "この技で相手を倒すと攻撃が3段階上がる。"
     },
     {
       "name": "きまぐレーザー",
@@ -757,7 +757,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "一定確率で威力が大きく上がる。"
+      "effect": "30%で威力が2倍になる。"
     },
     {
       "name": "ほのおのまい",
@@ -861,7 +861,8 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": "必中かつ急所に当たりやすい。"
+      "effect": "必中で、必ず急所に当たる。",
+      "special_rule": "always_crit"
     },
     {
       "name": "そらをとぶ",
@@ -877,7 +878,8 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 100,
       "aliases": [],
-      "effect": "かくとう・ひこう両方の相性を含む特殊な技。"
+      "effect": "かくとうとひこうの相性を掛け合わせる。ちいさくなるを使った相手には必中で威力が2倍。",
+      "special_rule": "flying_press"
     },
     {
       "name": "きあいだま",
@@ -885,7 +887,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 120,
       "aliases": [],
-      "effect": ""
+      "effect": "10%で相手の特防を1段階下げる。"
     },
     {
       "name": "きあいパンチ",
@@ -910,7 +912,8 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 70,
       "aliases": [],
-      "effect": "みずタイプにも効果抜群。一定確率でこおり。"
+      "effect": "みずタイプにも効果抜群。",
+      "special_rule": "freeze_dry"
     },
     {
       "name": "ハードプラント",
@@ -926,7 +929,9 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 60,
       "aliases": [],
-      "effect": "必ず急所に当たる。"
+      "effect": "命中率100%。必ず急所に当たる。",
+      "special_rule": "always_crit",
+      "accuracy": 100
     },
     {
       "name": "みらいよち",
@@ -934,7 +939,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 120,
       "aliases": [],
-      "effect": "使用から数ターン後に攻撃が発生する。"
+      "effect": "2ターン後、指定した位置にいるポケモンを攻撃する。"
     },
     {
       "name": "ギガドレイン",
@@ -942,7 +947,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 75,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。"
+      "effect": "与えたダメージの半分を回復する。"
     },
     {
       "name": "ギガインパクト",
@@ -1027,7 +1032,7 @@ Object.assign(window.PokemonAppData, {
       "aliases": [
         "１０まんばりき"
       ],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "とびひざげり",
@@ -1043,7 +1048,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 75,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。"
+      "effect": "与えたダメージの半分を回復する。"
     },
     {
       "name": "ぼうふう",
@@ -1067,7 +1072,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 110,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "はかいこうせん",
@@ -1083,7 +1088,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 90,
       "aliases": [],
-      "effect": ""
+      "effect": "相手全体を音で攻撃する。みがわりを無視する。"
     },
     {
       "name": "れいとうビーム",
@@ -1163,7 +1168,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 65,
       "aliases": [],
-      "effect": "状態異常の相手に威力が上がる。一定確率でやけど。"
+      "effect": "状態異常の相手には威力が2倍。30%で相手をやけどにする。"
     },
     {
       "name": "れんごく",
@@ -1219,7 +1224,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 65,
       "aliases": [],
-      "effect": "相手の持ち物を落とす。持ち物がある相手には威力が上がる。"
+      "effect": "相手が落とせる持ち物を持っていれば威力が1.5倍になり、その持ち物を落とす。"
     },
     {
       "name": "ドゲザン",
@@ -1243,7 +1248,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 140,
       "aliases": [],
-      "effect": ""
+      "effect": "他の技をすべて使ってからでないと成功しない。"
     },
     {
       "name": "おはかまいり",
@@ -1251,7 +1256,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 50,
       "aliases": [],
-      "effect": "味方がひんしになるほど威力が上がる。"
+      "effect": "それまでに味方がひんしになった回数×50を威力に加える。"
     },
     {
       "name": "ふんえん",
@@ -1283,7 +1288,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。"
+      "effect": "与えたダメージの半分を回復する。"
     },
     {
       "name": "はめつのひかり",
@@ -1291,7 +1296,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 140,
       "aliases": [],
-      "effect": "与えたダメージの一部を反動で受ける。"
+      "effect": "与えたダメージの半分を反動で受ける。"
     },
     {
       "name": "アクアブレイク",
@@ -1315,7 +1320,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "命中時、相手のとくぼうを大きく下げる。"
+      "effect": "相手の特防を2段階下げる。"
     },
     {
       "name": "とびかかる",
@@ -1339,7 +1344,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "一定確率で相手の命中率を下げる。自分の状態異常を治すことがある。"
+      "effect": "相手全体を攻撃し、与えたダメージの半分を回復する。20%で相手をやけどにする。"
     },
     {
       "name": "メガトンキック",
@@ -1395,7 +1400,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 30,
       "aliases": [],
-      "effect": "拘束技・設置技を解除し、一定確率でどく。"
+      "effect": "相手全体をどくにする。自分の拘束ややどりぎのタネ、味方の場の設置技も解除する。"
     },
     {
       "name": "ひょうざんおろし",
@@ -1475,7 +1480,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 65,
       "aliases": [],
-      "effect": "与えたダメージの一部を回復する。周囲攻撃。"
+      "effect": "自分以外の全員を攻撃し、与えたダメージの半分を回復する。"
     },
     {
       "name": "しっぺがえし",
@@ -1491,7 +1496,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 90,
       "aliases": [],
-      "effect": ""
+      "effect": "自分以外の全員を攻撃する。ダブルでは味方も巻き込む。"
     },
     {
       "name": "はなびらのまい",
@@ -1531,7 +1536,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 60,
       "aliases": [],
-      "effect": ""
+      "effect": "相手のきのみを奪い、その場で食べる。"
     },
     {
       "name": "どくどくのキバ",
@@ -1555,7 +1560,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 90,
       "aliases": [],
-      "effect": "相手には攻撃、味方には回復として働く。"
+      "effect": "相手なら攻撃し、味方なら最大HPの半分を回復させる。"
     },
     {
       "name": "ポルターガイスト",
@@ -1595,7 +1600,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "つけあがる",
@@ -1611,7 +1616,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 120,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "サイコキネシス",
@@ -1724,7 +1729,8 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 75,
       "aliases": [],
-      "effect": "相手全体攻撃。一定確率でひるみ。"
+      "effect": "命中率95%。相手全体を攻撃し、20%でひるませる。",
+      "accuracy": 95
     },
     {
       "name": "がんせきふうじ",
@@ -1748,7 +1754,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 60,
       "aliases": [],
-      "effect": ""
+      "effect": "同じターンに続けて使うと、後続は素早さに関係なく直後に攻撃し、威力も2倍になる。音技。"
     },
     {
       "name": "せいなるつるぎ",
@@ -1764,7 +1770,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 40,
       "aliases": [],
-      "effect": "継続ダメージを与える。みず・はがねには効果が大きい。"
+      "effect": "毎ターン相手の最大HPの1/16を削る。みず・はがねタイプには1/8。"
     },
     {
       "name": "すなじごく",
@@ -1780,7 +1786,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "一定確率でやけど。"
+      "effect": "30%で相手をやけどにする。自分と相手のこおり状態を治す。"
     },
     {
       "name": "スケイルショット",
@@ -1796,7 +1802,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 70,
       "aliases": [],
-      "effect": "一定確率でやけど。"
+      "effect": "30%で相手をやけどにする。自分のこおり状態を治す。"
     },
     {
       "name": "タネばくだん",
@@ -1804,7 +1810,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "じばく",
@@ -1828,7 +1834,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": ""
+      "effect": "急所に当たりやすい切り技。"
     },
     {
       "name": "シャドーパンチ",
@@ -1924,7 +1930,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 50,
       "aliases": [],
-      "effect": "自分がねむりの時のみ使用。一定確率でひるみ。音技。"
+      "effect": "眠っているときだけ使える音技。30%で相手をひるませる。"
     },
     {
       "name": "ソーラービーム",
@@ -1956,7 +1962,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 90,
       "aliases": [],
-      "effect": "命中した相手を交代・逃走しにくくする。"
+      "effect": "自分が場にいる間、相手は交代できない。ゴーストタイプは拘束されない。"
     },
     {
       "name": "てっていこうせん",
@@ -1980,7 +1986,8 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": "一定確率で自分のぼうぎょが上がる。"
+      "effect": "命中率100%。10%で自分の防御が1段階上がる。",
+      "accuracy": 100
     },
     {
       "name": "じだんだ",
@@ -2020,7 +2027,8 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 60,
       "aliases": [],
-      "effect": "必ず急所に当たる。"
+      "effect": "必ず急所に当たる。",
+      "special_rule": "always_crit"
     },
     {
       "name": "むしのていこう",
@@ -2044,7 +2052,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 100,
       "aliases": [],
-      "effect": "外すか防がれると自分も大きな反動ダメージを受ける。一定確率でまひ。"
+      "effect": "外すか防がれると最大HPの半分を失う。ちいさくなるを使った相手には必中で威力が2倍。"
     },
     {
       "name": "ばかぢから",
@@ -2060,7 +2068,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 90,
       "aliases": [],
-      "effect": ""
+      "effect": "自分以外の全員を攻撃する。ダブルでは味方も巻き込む。水中の相手には威力が2倍。"
     },
     {
       "name": "みずあめボム",
@@ -2068,7 +2076,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 60,
       "aliases": [],
-      "effect": "命中後、相手のすばやさを下げる。"
+      "effect": "3ターン、ターンの終わりに相手の素早さを1段階ずつ下げる。"
     },
     {
       "name": "タキオンカッター",
@@ -2092,7 +2100,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 75,
       "aliases": [],
-      "effect": "前のターンに技が失敗していると威力が2倍。"
+      "effect": "前のターンに行動できなかったり、技が外れたり失敗したりすると威力が2倍。"
     },
     {
       "name": "テラクラスター",
@@ -2132,7 +2140,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "相手を数ターン音技が使えない状態にする。"
+      "effect": "相手の音技を2ターン封じる。"
     },
     {
       "name": "かみなり",
@@ -2198,7 +2206,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 90,
       "aliases": [],
-      "effect": "急所に当たりやすく、防御低下・ひるみの追加効果を持つ。"
+      "effect": "急所に当たりやすく、50%で防御を1段階下げ、30%でひるませる。"
     },
     {
       "name": "トリプルアクセル",
@@ -2238,7 +2246,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 65,
       "aliases": [],
-      "effect": "相手の先制技に反応して有効。成功時にひるませる。"
+      "effect": "優先度+3。先制技を出そうとする相手を攻撃し、ひるませる。それ以外は失敗する。"
     },
     {
       "name": "さわぐ",
@@ -2246,7 +2254,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 90,
       "aliases": [],
-      "effect": "数ターン連続攻撃。音技。場のポケモンが眠れなくなる。"
+      "effect": "3ターン攻撃を続ける音技。この間、場のポケモンは眠れない。"
     },
     {
       "name": "しんくうは",
@@ -2366,7 +2374,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "追加効果のない攻撃技。"
     },
     {
       "name": "でんじほう",
@@ -2382,7 +2390,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": ""
+      "effect": "20%で相手をひるませる。"
     },
     {
       "name": "アクアリング",
@@ -2391,7 +2399,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "毎ターン、自分の最大HPの1/16を回復する。"
     },
     {
       "name": "あくび",
@@ -2400,7 +2408,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手が交代せずにいると、次のターンの終わりに眠る。"
     },
     {
       "name": "あさのひざし",
@@ -2409,7 +2417,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの1/2を回復する。晴れでは2/3、他の天候では1/4。"
     },
     {
       "name": "あまいかおり",
@@ -2418,7 +2426,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手全体の回避率を2段階下げる。"
     },
     {
       "name": "あまえる",
@@ -2427,7 +2435,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の攻撃を2段階下げる。"
     },
     {
       "name": "あまごい",
@@ -2436,7 +2444,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、天気を雨にする。"
     },
     {
       "name": "あやしいひかり",
@@ -2445,7 +2453,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をこんらんさせる。"
     },
     {
       "name": "アロマミスト",
@@ -2454,7 +2462,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "味方の特防を1段階上げる。"
     },
     {
       "name": "アンコール",
@@ -2463,7 +2471,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "3ターン、対象が直前に使った技を繰り返させる。PPが尽きると解除される。"
     },
     {
       "name": "いえき",
@@ -2472,7 +2480,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の特性の働きを抑える。"
     },
     {
       "name": "いかりのこな",
@@ -2481,7 +2489,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+2。相手の単体技を自分に引きつける。くさタイプなど粉が効かない相手には無効。"
     },
     {
       "name": "いたみわけ",
@@ -2490,7 +2498,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と相手の残りHPを平均する。"
     },
     {
       "name": "いちゃもん",
@@ -2499,7 +2507,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "同じ技を連続では使えないようにする。"
     },
     {
       "name": "いとをはく",
@@ -2508,7 +2516,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手全体の素早さを2段階下げる。"
     },
     {
       "name": "いのちのしずく",
@@ -2517,7 +2525,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と味方がそれぞれ最大HPの1/4を回復する。"
     },
     {
       "name": "いばる",
@@ -2526,7 +2534,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の攻撃を2段階上げ、こんらんさせる。"
     },
     {
       "name": "いやしのすず",
@@ -2535,7 +2543,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "控えを含め、自分のチーム全員の状態異常を治す音技。"
     },
     {
       "name": "いやしのねがい",
@@ -2544,7 +2552,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分がひんしになる代わりに、後続の味方のHPと状態異常を全回復する。"
     },
     {
       "name": "いやしのはどう",
@@ -2553,16 +2561,16 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の最大HPの半分を回復させる。"
     },
     {
       "name": "いやなおと",
       "type": "ノーマル",
       "category": "status",
       "power": null,
-      "accuracy": null,
+      "accuracy": 100,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "命中率100%。音で相手の防御を2段階下げる。"
     },
     {
       "name": "うそなき",
@@ -2571,7 +2579,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の特防を2段階下げる。"
     },
     {
       "name": "うたう",
@@ -2580,7 +2588,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "音で相手を眠らせる。"
     },
     {
       "name": "うらみ",
@@ -2589,7 +2597,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手が直前に使った技のPPを4減らす。"
     },
     {
       "name": "エレキフィールド",
@@ -2598,7 +2606,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、地面にいるポケモンは眠らなくなり、でんき技の威力も1.3倍になる。"
     },
     {
       "name": "おいかぜ",
@@ -2607,7 +2615,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "4ターン、自分と味方の素早さを2倍にする。"
     },
     {
       "name": "おかたづけ",
@@ -2616,7 +2624,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "両陣の設置技やみがわりを取り除き、自分の攻撃・素早さを1段階ずつ上げる。"
     },
     {
       "name": "おきみやげ",
@@ -2625,7 +2633,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分をひんしにして、相手の攻撃・特攻を2段階ずつ下げる。"
     },
     {
       "name": "おさきにどうぞ",
@@ -2634,7 +2642,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の行動順を自分のすぐ後にする。"
     },
     {
       "name": "おたけび",
@@ -2643,7 +2651,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "音で相手の攻撃・特攻を1段階ずつ下げる。"
     },
     {
       "name": "おだてる",
@@ -2652,7 +2660,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の特攻を1段階上げ、こんらんさせる。"
     },
     {
       "name": "おちゃかい",
@@ -2661,7 +2669,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "場にいる全員に、持っているきのみを食べさせる。"
     },
     {
       "name": "おにび",
@@ -2670,7 +2678,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をやけどにする。"
     },
     {
       "name": "オーロラベール",
@@ -2679,7 +2687,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "雪のときに使える。5ターン、味方が受ける物理・特殊の両方のダメージを軽減する。"
     },
     {
       "name": "かいでんぱ",
@@ -2688,7 +2696,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の特攻を2段階下げる。"
     },
     {
       "name": "かげぶんしん",
@@ -2697,7 +2705,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の回避率が1段階上がる。"
     },
     {
       "name": "かなしばり",
@@ -2706,7 +2714,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "4ターン、相手が直前に使った技を封じる。"
     },
     {
       "name": "からをやぶる",
@@ -2715,7 +2723,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御・特防を1段階ずつ下げ、攻撃・特攻・素早さを2段階ずつ上げる。"
     },
     {
       "name": "ガードシェア",
@@ -2724,7 +2732,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の防御・特防の値をそれぞれ平均する。"
     },
     {
       "name": "ガードスワップ",
@@ -2733,7 +2741,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の防御・特防のランク変化を交換する。"
     },
     {
       "name": "きあいだめ",
@@ -2742,7 +2750,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の急所ランクを2段階上げる。"
     },
     {
       "name": "きりばらい",
@@ -2751,7 +2759,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の回避率を1段階下げ、壁や設置技、フィールドなどを取り除く。"
     },
     {
       "name": "キングシールド",
@@ -2760,16 +2768,16 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "攻撃技を防ぎ、接触した相手の攻撃を1段階下げる。ギルガルドはシールドフォルムになる。"
     },
     {
       "name": "きんぞくおん",
       "type": "はがね",
       "category": "status",
       "power": null,
-      "accuracy": null,
+      "accuracy": 100,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "命中率100%。音で相手の特防を2段階下げる。"
     },
     {
       "name": "くすぐる",
@@ -2778,7 +2786,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の攻撃・防御を1段階ずつ下げる。"
     },
     {
       "name": "グラスフィールド",
@@ -2787,7 +2795,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、地面にいるポケモンは毎ターン最大HPの1/16を回復し、くさ技の威力が1.3倍になる。じしんなども軽減する。"
     },
     {
       "name": "くろいきり",
@@ -2796,7 +2804,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "場にいる全員の能力ランクを元に戻す。"
     },
     {
       "name": "くろいまなざし",
@@ -2805,7 +2813,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の交代を封じる。ゴーストタイプには無効。"
     },
     {
       "name": "こうごうせい",
@@ -2814,7 +2822,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの1/2を回復する。晴れでは2/3、他の天候では1/4。"
     },
     {
       "name": "こうそくいどう",
@@ -2823,7 +2831,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の素早さが2段階上がる。"
     },
     {
       "name": "コスモパワー",
@@ -2832,7 +2840,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御・特防が1段階ずつ上がる。"
     },
     {
       "name": "コットンガード",
@@ -2841,7 +2849,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御が3段階上がる。"
     },
     {
       "name": "このゆびとまれ",
@@ -2850,7 +2858,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+2。そのターン、相手の単体技を自分に引きつける。"
     },
     {
       "name": "こらえる",
@@ -2859,7 +2867,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "このターン、攻撃で倒される場合もHPが1残る。連続使用で成功しにくくなる。"
     },
     {
       "name": "こわいかお",
@@ -2868,7 +2876,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の素早さを2段階下げる。"
     },
     {
       "name": "コーチング",
@@ -2877,7 +2885,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分以外の味方の攻撃・防御を1段階ずつ上げる。"
     },
     {
       "name": "サイコフィールド",
@@ -2886,7 +2894,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、地面にいるポケモンは相手の先制技を受けず、エスパー技の威力が1.3倍になる。"
     },
     {
       "name": "サイドチェンジ",
@@ -2895,7 +2903,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+2。味方と立ち位置を交換する。連続使用で成功しにくくなる。"
     },
     {
       "name": "さいはい",
@@ -2904,7 +2912,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象が最後に使った技をもう一度使わせる。"
     },
     {
       "name": "さいみんじゅつ",
@@ -2913,7 +2921,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手を眠らせる。"
     },
     {
       "name": "さきおくり",
@@ -2922,7 +2930,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の行動をそのターンの最後に回す。"
     },
     {
       "name": "さむいギャグ",
@@ -2931,7 +2939,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン天気を雪にし、控えと交代する。"
     },
     {
       "name": "じこあんじ",
@@ -2940,7 +2948,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の能力ランクの変化を自分にコピーする。"
     },
     {
       "name": "じこさいせい",
@@ -2949,7 +2957,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの半分を回復する。"
     },
     {
       "name": "しっぽきり",
@@ -2958,7 +2966,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの半分を使ってみがわりを出し、それを残して味方と交代する。"
     },
     {
       "name": "じばそうさ",
@@ -2967,7 +2975,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "特性がプラスまたはマイナスの自分や味方の防御・特防が1段階ずつ上がる。"
     },
     {
       "name": "しびれごな",
@@ -2976,7 +2984,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "粉で相手をまひさせる。でんき・くさタイプなどには無効。"
     },
     {
       "name": "じゅうでん",
@@ -2985,7 +2993,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "特防が1段階上がり、次に使うでんき技の威力が2倍になる。"
     },
     {
       "name": "じゅうりょく",
@@ -2994,7 +3002,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、技が当たりやすくなり、浮いている相手にもじめん技が届く。"
     },
     {
       "name": "しんぴのまもり",
@@ -3003,7 +3011,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、自分と味方を状態異常から守る。"
     },
     {
       "name": "シンプルビーム",
@@ -3012,7 +3020,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の特性を「たんじゅん」に変える。"
     },
     {
       "name": "スキルスワップ",
@@ -3021,7 +3029,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の特性を交換する。"
     },
     {
       "name": "すてゼリフ",
@@ -3030,7 +3038,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の攻撃・特攻を1段階ずつ下げて交代する音技。"
     },
     {
       "name": "ステルスロック",
@@ -3039,7 +3047,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の場に岩を設置する。交代で出てくるたびに、いわタイプとの相性に応じたダメージを与える。"
     },
     {
       "name": "すなあらし",
@@ -3048,7 +3056,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、天気を砂嵐にする。"
     },
     {
       "name": "スピードスワップ",
@@ -3057,7 +3065,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の素早さの値を交換する。"
     },
     {
       "name": "すりかえ",
@@ -3066,16 +3074,16 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の持ち物を交換する。"
     },
     {
       "name": "せいちょう",
-      "type": "ノーマル",
+      "type": "くさ",
       "category": "status",
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃・特攻が1段階ずつ上がる。晴れのときは2段階ずつ上がる。"
     },
     {
       "name": "そうでん",
@@ -3084,7 +3092,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象がこのターンに出す技をでんきタイプに変える。行動前に当てる必要がある。"
     },
     {
       "name": "ソウルビート",
@@ -3093,7 +3101,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの1/3を使い、攻撃・防御・特攻・特防・素早さを1段階ずつ上げる。"
     },
     {
       "name": "たくわえる",
@@ -3102,7 +3110,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "防御・特防を1段階ずつ上げ、「はきだす」「のみこむ」のために蓄える。3回まで。"
     },
     {
       "name": "たてこもる",
@@ -3111,7 +3119,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御が2段階上がる。"
     },
     {
       "name": "ちいさくなる",
@@ -3120,7 +3128,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "回避率が2段階上がる。一部の技にはかえって弱くなる。"
     },
     {
       "name": "ちからをすいとる",
@@ -3129,7 +3137,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の攻撃の値だけ自分のHPを回復し、対象の攻撃を1段階下げる。"
     },
     {
       "name": "ちょうのまい",
@@ -3138,7 +3146,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の特攻・特防・素早さが1段階ずつ上がる。"
     },
     {
       "name": "ちょうはつ",
@@ -3147,7 +3155,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "3ターン、相手の変化技を封じる。"
     },
     {
       "name": "つきのひかり",
@@ -3156,7 +3164,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの1/2を回復する。晴れでは2/3、他の天候では1/4。"
     },
     {
       "name": "つぶらなひとみ",
@@ -3165,7 +3173,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+1。相手の攻撃を1段階下げる。"
     },
     {
       "name": "つぼをつく",
@@ -3174,7 +3182,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分か味方の能力をランダムに1つ選び、2段階上げる。命中率・回避率も対象。"
     },
     {
       "name": "つるぎのまい",
@@ -3183,7 +3191,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃が2段階上がる。"
     },
     {
       "name": "てだすけ",
@@ -3192,7 +3200,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+5。このターンの味方の技の威力を1.5倍にする。"
     },
     {
       "name": "てっぺき",
@@ -3201,7 +3209,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御が2段階上がる。"
     },
     {
       "name": "てんしのキッス",
@@ -3210,7 +3218,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をこんらんさせる。"
     },
     {
       "name": "とおせんぼう",
@@ -3219,7 +3227,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の交代を封じる。ゴーストタイプには無効。"
     },
     {
       "name": "とおぼえ",
@@ -3228,7 +3236,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と味方の攻撃を1段階上げる音技。"
     },
     {
       "name": "とぐろをまく",
@@ -3237,7 +3245,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃・防御・命中率が1段階ずつ上がる。"
     },
     {
       "name": "とける",
@@ -3246,7 +3254,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の防御が2段階上がる。"
     },
     {
       "name": "デコレーション",
@@ -3255,7 +3263,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の攻撃・特攻を2段階ずつ上げる。"
     },
     {
       "name": "トリック",
@@ -3264,7 +3272,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の持ち物を交換する。"
     },
     {
       "name": "トリックルーム",
@@ -3273,7 +3281,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、同じ優先度では素早さの低い順に行動する。再使用で解除する。"
     },
     {
       "name": "でんじは",
@@ -3282,7 +3290,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をまひさせる。じめんタイプには無効。"
     },
     {
       "name": "でんじふゆう",
@@ -3291,7 +3299,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、空中に浮いてじめん技などを避ける。"
     },
     {
       "name": "トーチカ",
@@ -3300,7 +3308,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の技を防ぎ、接触した相手をどくにする。連続使用で成功しにくくなる。"
     },
     {
       "name": "なかまづくり",
@@ -3309,7 +3317,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と同じ特性を対象に与える。"
     },
     {
       "name": "どくどく",
@@ -3318,7 +3326,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をもうどくにする。どくタイプが使うと必中。"
     },
     {
       "name": "どくのいと",
@@ -3327,7 +3335,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をどくにし、素早さを2段階下げる。"
     },
     {
       "name": "どくのこな",
@@ -3336,7 +3344,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "粉で相手をどくにする。くさタイプなどには無効。"
     },
     {
       "name": "どくびし",
@@ -3345,7 +3353,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の場に設置し、交代で出た地上のポケモンをどくにする。2回仕掛けるともうどくになる。"
     },
     {
       "name": "なまける",
@@ -3354,7 +3362,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの半分を回復する。"
     },
     {
       "name": "なみだめ",
@@ -3363,7 +3371,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "まもるなどを無視し、対象の攻撃・特攻を1段階ずつ下げる。"
     },
     {
       "name": "なやみのタネ",
@@ -3372,7 +3380,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の特性を「ふみん」に変える。"
     },
     {
       "name": "ドラゴンエール",
@@ -3381,7 +3389,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "味方の急所ランクを1段階上げる。ドラゴンタイプなら2段階上げる。"
     },
     {
       "name": "なりきり",
@@ -3390,7 +3398,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の特性を自分にコピーする。"
     },
     {
       "name": "ドわすれ",
@@ -3399,7 +3407,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の特防が2段階上がる。"
     },
     {
       "name": "にほんばれ",
@@ -3408,7 +3416,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、天気を晴れにする。"
     },
     {
       "name": "ニードルガード",
@@ -3417,7 +3425,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の技を防ぎ、接触した相手に最大HPの1/8のダメージを与える。連続使用で成功しにくくなる。"
     },
     {
       "name": "ねがいごと",
@@ -3426,7 +3434,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "次のターンの終わりに、自分と同じ位置にいるポケモンのHPを使用者の最大HPの半分だけ回復する。"
     },
     {
       "name": "ねごと",
@@ -3435,7 +3443,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "眠っている間に、自分の他の技をランダムに1つ使う。"
     },
     {
       "name": "ねばねばネット",
@@ -3444,7 +3452,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の場に設置し、交代で出た地上のポケモンの素早さを1段階下げる。"
     },
     {
       "name": "のみこむ",
@@ -3453,7 +3461,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "「たくわえる」1回で最大HPの1/4、2回で1/2、3回で全回復。蓄えがないと失敗する。"
     },
     {
       "name": "ねむりごな",
@@ -3462,7 +3470,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "粉で相手を眠らせる。くさタイプなどには無効。"
     },
     {
       "name": "ねむる",
@@ -3471,7 +3479,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "2ターン眠る代わりに、HPと状態異常を全回復する。"
     },
     {
       "name": "のろい",
@@ -3480,7 +3488,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "ゴーストタイプなら最大HPの半分を使い、毎ターン相手の最大HPの1/4を削る。それ以外なら素早さを1段階下げ、攻撃・防御を1段階ずつ上げる。"
     },
     {
       "name": "ねをはる",
@@ -3489,7 +3497,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "地面に根を張り、毎ターン最大HPの1/16を回復する。交代できなくなる。"
     },
     {
       "name": "バトンタッチ",
@@ -3498,7 +3506,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "能力ランクやみがわりなどを控えに引き継いで交代する。"
     },
     {
       "name": "はねやすめ",
@@ -3507,7 +3515,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの半分を回復する。このターンはひこうタイプを失う。"
     },
     {
       "name": "ハバネロエキス",
@@ -3516,7 +3524,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の防御を2段階下げ、攻撃を2段階上げる。"
     },
     {
       "name": "はらだいこ",
@@ -3525,7 +3533,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの半分を使い、攻撃ランクを最大まで上げる。"
     },
     {
       "name": "ハロウィン",
@@ -3534,7 +3542,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象にゴーストタイプを追加する。"
     },
     {
       "name": "パワーシェア",
@@ -3543,7 +3551,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の攻撃・特攻の値をそれぞれ平均する。"
     },
     {
       "name": "パワースワップ",
@@ -3552,7 +3560,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分と対象の攻撃・特攻のランク変化を交換する。"
     },
     {
       "name": "パワートリック",
@@ -3561,7 +3569,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃と防御の値を入れ替える。"
     },
     {
       "name": "ひかりのかべ",
@@ -3570,7 +3578,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、自分と味方の受ける特殊ダメージを軽減する。"
     },
     {
       "name": "ビルドアップ",
@@ -3579,7 +3587,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃・防御が1段階ずつ上がる。"
     },
     {
       "name": "ファストガード",
@@ -3588,7 +3596,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "このターン、自分と味方を先制技から守る。"
     },
     {
       "name": "ふういん",
@@ -3597,7 +3605,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分が覚えている技を相手が使えなくなる。"
     },
     {
       "name": "フェアリーロック",
@@ -3606,7 +3614,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "次のターンの終わりまで、ゴーストタイプ以外の交代を封じる。"
     },
     {
       "name": "フェザーダンス",
@@ -3615,7 +3623,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の攻撃を2段階下げる。"
     },
     {
       "name": "ふきとばし",
@@ -3624,7 +3632,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手を控えのポケモンとランダムに交代させる。"
     },
     {
       "name": "ふしょくガス",
@@ -3633,7 +3641,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "場にいる自分以外のポケモンの道具を使えなくする。"
     },
     {
       "name": "フラフラダンス",
@@ -3642,7 +3650,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "場にいる自分以外のポケモンをこんらんさせる。"
     },
     {
       "name": "へびにらみ",
@@ -3651,7 +3659,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手をまひさせる。"
     },
     {
       "name": "へんしん",
@@ -3660,7 +3668,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象の姿に変身し、HP以外の能力や技もコピーする。"
     },
     {
       "name": "ほえる",
@@ -3669,7 +3677,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手を控えのポケモンとランダムに交代させる。"
     },
     {
       "name": "ほおばる",
@@ -3678,7 +3686,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "持っているきのみを食べ、自分の防御を2段階上げる。"
     },
     {
       "name": "ほろびのうた",
@@ -3687,7 +3695,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "聞いたポケモンは3ターン後にひんしになる。交代すると効果が消える。"
     },
     {
       "name": "まきびし",
@@ -3696,7 +3704,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手の場に設置し、交代で出た地上のポケモンにダメージを与える。3回まで重ねられる。"
     },
     {
       "name": "マジックルーム",
@@ -3705,7 +3713,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、道具の効果をなくす。再使用で解除する。"
     },
     {
       "name": "まねっこ",
@@ -3714,7 +3722,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "直前に場で使われた技を自分も使う。"
     },
     {
       "name": "まほうのこな",
@@ -3723,7 +3731,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象をエスパータイプに変える粉技。"
     },
     {
       "name": "まもる",
@@ -3732,7 +3740,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+4。このターン、相手の技から身を守る。連続使用で成功しにくくなる。"
     },
     {
       "name": "みがわり",
@@ -3741,7 +3749,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最大HPの1/4を使い、自分の代わりに技を受けるみがわりを出す。"
     },
     {
       "name": "みきり",
@@ -3750,7 +3758,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "優先度+4。このターン、相手の技から身を守る。連続使用で成功しにくくなる。"
     },
     {
       "name": "ミストフィールド",
@@ -3759,7 +3767,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、地面にいるポケモンは状態異常にならず、ドラゴン技のダメージも半減する。"
     },
     {
       "name": "みずびたし",
@@ -3768,7 +3776,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象をみずタイプに変える。"
     },
     {
       "name": "みちづれ",
@@ -3777,7 +3785,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "次に自分が行動するまでに相手の攻撃で倒れると、その相手もひんしになる。連続では使えない。"
     },
     {
       "name": "ミラータイプ",
@@ -3786,7 +3794,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分のタイプを対象と同じにする。"
     },
     {
       "name": "めいそう",
@@ -3795,7 +3803,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の特攻・特防が1段階ずつ上がる。"
     },
     {
       "name": "メロメロ",
@@ -3804,7 +3812,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "異性の相手をメロメロにし、行動を妨げる。"
     },
     {
       "name": "もりののろい",
@@ -3813,7 +3821,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "対象にくさタイプを追加する。"
     },
     {
       "name": "やどりぎのタネ",
@@ -3822,7 +3830,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "毎ターン相手の最大HPの1/8を吸収する。くさタイプには無効。"
     },
     {
       "name": "ゆきげしき",
@@ -3831,7 +3839,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、天気を雪にする。"
     },
     {
       "name": "リサイクル",
@@ -3840,7 +3848,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "最後に消費した持ち物を取り戻す。"
     },
     {
       "name": "リフレクター",
@@ -3849,7 +3857,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、自分と味方の受ける物理ダメージを軽減する。"
     },
     {
       "name": "りゅうのまい",
@@ -3858,7 +3866,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の攻撃・素早さが1段階ずつ上がる。"
     },
     {
       "name": "ロックオン",
@@ -3867,7 +3875,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "次の攻撃が対象に必ず当たるようにする。"
     },
     {
       "name": "ロックカット",
@@ -3876,7 +3884,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の素早さが2段階上がる。"
     },
     {
       "name": "ワイドガード",
@@ -3885,7 +3893,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "このターン、自分と味方を複数対象の攻撃から守る。"
     },
     {
       "name": "わたほうし",
@@ -3894,7 +3902,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "相手全体の素早さを2段階下げる粉技。"
     },
     {
       "name": "わるだくみ",
@@ -3903,7 +3911,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "自分の特攻が2段階上がる。"
     },
     {
       "name": "ワンダールーム",
@@ -3912,7 +3920,7 @@ Object.assign(window.PokemonAppData, {
       "power": null,
       "accuracy": null,
       "pp": null,
-      "effect": "変化技。詳細効果はゲーム内またはポケモンチャンピオンズの最新技一覧で確認してください。"
+      "effect": "5ターン、全員の防御と特防を入れ替える。再使用で解除する。"
     },
     {
       "name": "ハサミギロチン",
@@ -3920,7 +3928,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "命中すると一撃で相手を倒す。命中率30%。"
     },
     {
       "name": "つのドリル",
@@ -3928,7 +3936,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "命中すると一撃で相手を倒す。命中率30%。"
     },
     {
       "name": "けたぐり",
@@ -3936,7 +3944,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の体重に応じて威力が20〜120に変化。重いほど強い。"
     },
     {
       "name": "カウンター",
@@ -3944,7 +3952,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "このターンに受けた物理ダメージの2倍を返す。"
     },
     {
       "name": "ちきゅうなげ",
@@ -3952,7 +3960,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分のレベル分の固定ダメージ。ゴーストタイプには無効。"
     },
     {
       "name": "じわれ",
@@ -3960,7 +3968,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "命中すると一撃で相手を倒す。命中率30%。"
     },
     {
       "name": "ナイトヘッド",
@@ -3968,7 +3976,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分のレベル分の固定ダメージ。ノーマルタイプには無効。"
     },
     {
       "name": "いかりのまえば",
@@ -3976,15 +3984,15 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の残りHPの半分を削る。最低1ダメージ。"
     },
     {
       "name": "きりさく",
       "type": "ノーマル",
       "category": "physical",
-      "power": null,
+      "power": 80,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "急所に当たりやすい切り技。"
     },
     {
       "name": "じたばた",
@@ -3992,7 +4000,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分の残りHPの割合が低いほど強い。威力20〜200。"
     },
     {
       "name": "きしかいせい",
@@ -4000,7 +4008,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分の残りHPの割合が低いほど強い。威力20〜200。"
     },
     {
       "name": "ミルクのみ",
@@ -4008,7 +4016,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分または味方1体を対象に、最大HPの半分を回復する。"
     },
     {
       "name": "ミラーコート",
@@ -4016,7 +4024,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "このターンに受けた特殊ダメージの2倍を返す。"
     },
     {
       "name": "ふくろだたき",
@@ -4024,7 +4032,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "ひんし・状態異常を除いた手持ちの数だけ攻撃する。威力は各ポケモンの攻撃に依存する。"
     },
     {
       "name": "はきだす",
@@ -4032,7 +4040,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "「たくわえる」の回数×100の威力で攻撃する。蓄えがないと失敗する。"
     },
     {
       "name": "がむしゃら",
@@ -4040,7 +4048,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の残りHPを自分と同じ値まで減らす。自分のHPが相手以上なら失敗する。"
     },
     {
       "name": "ぜったいれいど",
@@ -4048,7 +4056,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "一撃必殺。こおりタイプには無効。使い手がこおりタイプなら命中率30%、それ以外は20%。"
     },
     {
       "name": "ジャイロボール",
@@ -4056,7 +4064,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手に比べて自分の素早さが低いほど強い。威力1〜150。"
     },
     {
       "name": "メタルバースト",
@@ -4064,7 +4072,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "このターンに受けた攻撃のダメージを1.5倍にして返す。"
     },
     {
       "name": "なげつける",
@@ -4072,7 +4080,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "持ち物を消費して攻撃する。道具によって威力や追加効果が変わる。"
     },
     {
       "name": "つじぎり",
@@ -4080,7 +4088,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "急所に当たりやすい切り技。"
     },
     {
       "name": "くさむすび",
@@ -4088,7 +4096,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の体重に応じて威力が20〜120に変化。重いほど強い。"
     },
     {
       "name": "ヘビーボンバー",
@@ -4096,7 +4104,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分に比べて相手が軽いほど強い。威力40〜120。ちいさくなるを使った相手には必中で威力が2倍。"
     },
     {
       "name": "エレキボール",
@@ -4104,7 +4112,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手に比べて自分の素早さが高いほど強い。威力40〜150。"
     },
     {
       "name": "たたりめ",
@@ -4112,7 +4120,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 65,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "状態異常の相手には威力が2倍。"
     },
     {
       "name": "ギアチェンジ",
@@ -4120,7 +4128,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分の攻撃が1段階、素早さが2段階上がる。"
     },
     {
       "name": "いのちがけ",
@@ -4128,7 +4136,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分の残りHPと同じダメージを与え、自分はひんしになる。"
     },
     {
       "name": "ヒートスタンプ",
@@ -4136,7 +4144,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "自分に比べて相手が軽いほど強い。威力40〜120。ちいさくなるを使った相手には必中で威力が2倍。"
     },
     {
       "name": "ひっくりかえす",
@@ -4144,7 +4152,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "対象の能力ランクのプラスとマイナスを反転する。"
     },
     {
       "name": "びりびりちくちく",
@@ -4152,15 +4160,15 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "30%で相手をひるませる。"
     },
     {
       "name": "ねらいうち",
       "type": "みず",
       "category": "special",
-      "power": null,
+      "power": 85,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "急所に当たりやすく、攻撃を引き寄せる技・特性を無視する。"
     },
     {
       "name": "くらいつく",
@@ -4168,7 +4176,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "お互いに交代できなくなる。どちらかがゴーストタイプなら拘束しない。"
     },
     {
       "name": "はいすいのじん",
@@ -4176,7 +4184,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "攻撃・防御・特攻・特防・素早さが1段階ずつ上がり、交代できなくなる。場に出るごとに1回まで。"
     },
     {
       "name": "たこがため",
@@ -4184,7 +4192,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の防御・特防を毎ターン1段階ずつ下げる。ゴーストタイプ以外は交代もできなくなる。"
     },
     {
       "name": "コートチェンジ",
@@ -4192,7 +4200,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "双方の場の壁や設置技などを、残りターン数ごと入れ替える。"
     },
     {
       "name": "ドラムアタック",
@@ -4200,7 +4208,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 80,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の素早さを1段階下げる。"
     },
     {
       "name": "かえんボール",
@@ -4208,7 +4216,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 120,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "10%で相手をやけどにする。自分のこおり状態も治る。"
     },
     {
       "name": "オーバードライブ",
@@ -4216,7 +4224,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 80,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手全体を音で攻撃する。みがわりを無視する。"
     },
     {
       "name": "ソウルクラッシュ",
@@ -4224,15 +4232,15 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 75,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の特攻を1段階下げる。"
     },
     {
       "name": "スターアサルト",
       "type": "かくとう",
       "category": "physical",
-      "power": null,
+      "power": 170,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "攻撃後、次のターンは動けない。"
     },
     {
       "name": "どくばりセンボン",
@@ -4240,7 +4248,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 60,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "50%で相手をどくにする。すでにどく・もうどくなら威力が2倍。"
     },
     {
       "name": "きょけんとつげき",
@@ -4248,7 +4256,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 120,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "次の自分の行動まで、受ける攻撃が必中になり、被ダメージも2倍になる。"
     },
     {
       "name": "さいきのいのり",
@@ -4256,7 +4264,7 @@ Object.assign(window.PokemonAppData, {
       "category": "status",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "ひんしの味方1体を最大HPの半分で復活させる。"
     },
     {
       "name": "ゴールドラッシュ",
@@ -4264,7 +4272,7 @@ Object.assign(window.PokemonAppData, {
       "category": "special",
       "power": 120,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手全体を攻撃し、自分の特攻が2段階下がる。"
     },
     {
       "name": "ふんどのこぶし",
@@ -4272,7 +4280,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 50,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "攻撃を受けるごとに威力が50ずつ上がる。上限350。交代すると元に戻る。"
     },
     {
       "name": "でんこうそうげき",
@@ -4280,7 +4288,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 120,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "攻撃後、自分のでんきタイプを失う。でんきタイプ以外が使うと失敗する。"
     },
     {
       "name": "ほうふく",
@@ -4288,7 +4296,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "このターンに受けた攻撃のダメージを1.5倍にして返す。"
     },
     {
       "name": "アクアカッター",
@@ -4296,7 +4304,7 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": 70,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "急所に当たりやすい切り技。"
     },
     {
       "name": "ハードプレス",
@@ -4304,7 +4312,87 @@ Object.assign(window.PokemonAppData, {
       "category": "physical",
       "power": null,
       "aliases": [],
-      "effect": "効果詳細：未確認。"
+      "effect": "相手の残りHPの割合が高いほど強い。威力1〜100。"
+    },
+    {
+      "name": "いっちょうあがり",
+      "type": "ドラゴン",
+      "category": "physical",
+      "power": 80,
+      "aliases": [],
+      "effect": "合体中のシャリタツが「そったすがた」なら攻撃、「たれたすがた」なら防御、「のびたすがた」なら素早さが1段階上がる。"
+    },
+    {
+      "name": "うつしえ",
+      "type": "ノーマル",
+      "category": "status",
+      "power": null,
+      "aliases": [],
+      "effect": "対象の特性を自分と味方にコピーする。"
+    },
+    {
+      "name": "サンダープリズン",
+      "type": "でんき",
+      "category": "special",
+      "power": 80,
+      "aliases": [],
+      "effect": "4〜5ターン相手を拘束し、毎ターン最大HPの1/8のダメージ。ゴーストタイプは交代できる。"
+    },
+    {
+      "name": "テクスチャー",
+      "type": "ノーマル",
+      "category": "status",
+      "power": null,
+      "aliases": [],
+      "effect": "技欄の一番上にある技と同じタイプに変わる。"
+    },
+    {
+      "name": "テクスチャー2",
+      "type": "ノーマル",
+      "category": "status",
+      "power": null,
+      "aliases": [],
+      "effect": "相手が最後に使った技を半減または無効にできるタイプの中から、ランダムに自分のタイプを変える。"
+    },
+    {
+      "name": "ドラゴンエナジー",
+      "type": "ドラゴン",
+      "category": "special",
+      "power": 150,
+      "aliases": [],
+      "effect": "相手全体を攻撃。自分のHPが満タンなら威力150で、残りHPの割合に応じて最低1まで下がる。"
+    },
+    {
+      "name": "にぎりつぶす",
+      "type": "ノーマル",
+      "category": "physical",
+      "power": 120,
+      "aliases": [],
+      "effect": "相手のHPが満タンなら威力120。相手の残りHPの割合に応じて最低1まで下がる。"
+    },
+    {
+      "name": "マグマストーム",
+      "type": "ほのお",
+      "category": "special",
+      "power": 100,
+      "aliases": [],
+      "effect": "4〜5ターン相手を拘束し、毎ターン最大HPの1/8のダメージ。ゴーストタイプは交代できる。"
+    },
+    {
+      "name": "ミストボール",
+      "type": "エスパー",
+      "category": "special",
+      "power": 95,
+      "aliases": [],
+      "effect": "50%で相手の特攻が1段階下がる。"
+    },
+    {
+      "name": "ラスターパージ",
+      "type": "エスパー",
+      "category": "special",
+      "power": 95,
+      "aliases": [],
+      "effect": "50%で相手の特防が1段階下がる。"
     }
   ],
   "moveAliases": {

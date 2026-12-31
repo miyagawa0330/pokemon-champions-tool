@@ -20,12 +20,12 @@ Gitは変更前後を保存する仕組み、GitHubはその保管場所、GitHu
 
 ## 最初の一度だけ整理すること
 
-`main` には元のHTMLが残り、整備・データ照合後の版は `current-environment-2026-10-12` に保存されています。管理ルールは `project-management-2026-10-13` に追加しました。この枝には、整備・データ照合後の変更も含まれています。
+`main` には元のHTMLが残り、整備・データ照合後の版は `current-environment-2026-10-12` に保存されています。管理ルールは `project-management-2026-10-13` に追加しました。その後、M-D対応を `regulation-review-2027-01-01` に保存しました。
 
 今後は `main` を公開用の版として揃え、Pagesの公開元も `main` に固定すると管理しやすくなります。最初に以下を行います。
 
-1. [変更の比較ページ](https://github.com/miyagawa0330/pokemon-champions-tool/compare/main...project-management-2026-10-13) で内容を確認します。
-2. 整備済みアプリと管理ルールを `main` にまとめることを承認します。公式の現レギュレーションの確認は未完了なので、その注意書きを含んだ参考版としての合流です。
+1. [変更の比較ページ](https://github.com/miyagawa0330/pokemon-champions-tool/compare/main...regulation-review-2027-01-01) で内容を確認します。
+2. 整備済みアプリと管理ルールを `main` にまとめることを承認します。公開する時点でもM-Dが適用中か確認します。
 3. 合流後にGitHubで「Settings」→「Pages」→「Branch」を `main`、フォルダを `/ (root)` にして「Save」を押します。
 
 Pagesが今どのブランチを公開しているかは、実際の設定画面で確認が必要です。公開元を先に `main` に変更すると、まだ古いHTMLが表示される場合があるため、合流してから変更します。

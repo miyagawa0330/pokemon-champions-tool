@@ -64,7 +64,7 @@ test('ダメージ: 固定条件・タイプ一致・16乱数・HP割合', () =>
   assert.equal(api.calculateActualStat(95, true), 202);
   assert.equal(api.calculateActualStat(50), 102); // 2*50 + 31 + 64 = 195; floor(195/2)+5
   const result = api.calculateDamagePercent(pikachu, gyarados, thunderbolt);
-  assert.equal(result.min.toFixed(1), '70.3');
+  assert.equal(result.min.toFixed(1), '67.3');
   assert.equal(result.max.toFixed(1), '83.2');
   assert.equal(result.typeMultiplier, 4);
   assert.equal(result.rollCount, 16);
@@ -92,7 +92,7 @@ test('特殊処理: アクロバット・ボディプレス・イカサマ・サ
   assert.deepEqual(plain(api.calculateDamagePercent(attacker,target,shock)), plain(api.calculateDamagePercent(attacker,{...target,sp_defense:target.defense},{...shock,special_rule:undefined})));
 });
 
-test('対応する固定威力技の結果を維持: 全18×18相性と、対応技×3組', () => {
+test('全18×18の相性と対応技×3組をv7と比較し、端数処理と技固有の補正を区別', () => {
   // 同じ現在データを元のv7計算に渡す。将来のデータ更新でも比較に使える。
   const original = loadV7(data).api;
   for (const attack of data.allTypes) for (const defense of data.allTypes) {
@@ -102,6 +102,20 @@ test('対応する固定威力技の結果を維持: 全18×18相性と、対応
   const supported = data.moves.filter(move => api.getMovePower(move) != null);
   assert.ok(supported.length > 200, '十分な既存の計算対象技が残っている');
   for (const move of supported) for (const [a,d] of pairs) {
-    assert.deepEqual(plain(api.calculateDamagePercent(a,d,move)), plain(original.calculateDamagePercent(a,d,move)), move.name);
+    const result = api.calculateDamagePercent(a,d,move);
+    const before = original.calculateDamagePercent(a,d,move);
+    assert.equal(result.power, before.power, move.name);
+    assert.equal(result.rollCount, 16, move.name);
+    assert.ok(0 <= result.min && result.min <= result.max, move.name);
+    // 今回追加した固有補正の数値は damage.test.js で個別に検証する。
+    if (['always_crit', 'freeze_dry', 'flying_press'].includes(move.special_rule)) continue;
+    assert.equal(result.typeMultiplier, before.typeMultiplier, move.name);
+    if (api.getStab(a,move.type) === 1 && result.typeMultiplier <= 1) {
+      assert.deepEqual(plain(result), plain(before), move.name);
+    } else {
+      // 従来は最後だけ切り捨て。途中で端数を落とす修正でダメージが増えることはない。
+      assert.ok(result.min <= before.min && result.max <= before.max, move.name);
+      assert.ok(result.ohkoCount <= before.ohkoCount, move.name);
+    }
   }
 });

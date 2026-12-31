@@ -54,12 +54,45 @@
       return 1.5;
     }
 
+    function getDamageMoveType(attacker, move) {
+      if (move.name === 'レイジングブル') {
+        const form = DATA.review?.pokemon[attacker.name]?.official_id;
+        if (form === '0128-001') return 'かくとう';
+        if (form === '0128-002') return 'ほのお';
+        if (form === '0128-003') return 'みず';
+      }
+      return move.type;
+    }
+
+    function getMoveMultiplier(moveType, specialRule, defender) {
+      // 技固有の補正はダメージ計算にだけ適用し、通常の相性表は変えない。
+      const {type1, type2} = defender;
+      if (specialRule === 'freeze_dry') {
+        const against = type => type === 'みず' ? 2 : getComboMultiplier(moveType, type);
+        return against(type1) * (type2 ? against(type2) : 1);
+      }
+      const multiplier = getComboMultiplier(moveType, type1, type2);
+      if (specialRule === 'flying_press') {
+        return multiplier * getComboMultiplier('ひこう', type1, type2);
+      }
+      return multiplier;
+    }
+
     function getMovePower(move) {
       if (!move || move.category === 'status' || move.power === null || move.power === undefined || move.power === '') return null;
       if (DATA.review?.moves[move.name]?.calculation_support === 'unsupported') return null;
       if (!Number.isFinite(Number(move.power)) || Number(move.power) <= 0) return null;
       if (move.special_rule === 'acrobatics') return Number(move.power) * 2;
       return Number(move.power);
+    }
+
+    function getDamageBases(attacker, defender, move) {
+      const physical = move.category === 'physical';
+      const attack = move.special_rule === 'target_attack' ? defender.attack
+        : move.special_rule === 'defense_attack' ? attacker.defense
+        : physical ? attacker.attack : attacker.sp_attack;
+      const defense = physical || move.special_rule === 'physical_defense' ? defender.defense : defender.sp_defense;
+      return { attack, defense };
     }
 
     function getDamageUnsupportedReason(attacker, defender, move) {
@@ -75,10 +108,8 @@
           !ALL_TYPES.includes(attacker.type1) || (attacker.type2 && !ALL_TYPES.includes(attacker.type2))) {
         return 'タイプが未確認のため計算できません。';
       }
-      const attackerKey = move.special_rule === 'defense_attack' ? 'defense' : move.category === 'physical' ? 'attack' : 'sp_attack';
-      const defenderKey = move.special_rule === 'physical_defense' || move.category === 'physical' ? 'defense' : 'sp_defense';
-      const attackBase = move.special_rule === 'target_attack' ? defender.attack : attacker[attackerKey];
-      if (![attackBase, defender[defenderKey], defender.hp].every(value => Number.isFinite(value) && value > 0)) {
+      const { attack, defense } = getDamageBases(attacker, defender, move);
+      if (![attack, defense, defender.hp].every(value => Number.isFinite(value) && value > 0)) {
         return '計算に必要な種族値が未確認のため計算できません。';
       }
       return null;
@@ -87,40 +118,27 @@
     function calculateDamagePercent(attacker, defender, move) {
       // 対象外の技を先に除外し、無効タイプでも変化技の0%結果を出さない。
       if (getDamageUnsupportedReason(attacker, defender, move)) return null;
-      const typeMultiplier = getComboMultiplier(move.type, defender.type1, defender.type2);
-      const defenderHp = calculateActualStat(Number(defender.hp), true);
-      if (typeMultiplier === 0) {
-        return { min: 0, max: 0, ohkoChance: 0, ohkoCount: 0, rollCount: 16, typeMultiplier, power: getMovePower(move) };
-      }
-
-      let attackBase, defenseBase;
-      if (move.special_rule === 'defense_attack') {
-        attackBase = Number(attacker.defense);
-        defenseBase = Number(defender.defense);
-      } else if (move.special_rule === 'target_attack') {
-        attackBase = Number(defender.attack);
-        defenseBase = Number(defender.defense);
-      } else if (move.category === 'physical') {
-        attackBase = Number(attacker.attack);
-        defenseBase = Number(defender.defense);
-      } else if (move.category === 'special') {
-        attackBase = Number(attacker.sp_attack);
-        defenseBase = move.special_rule === 'physical_defense' ? Number(defender.defense) : Number(defender.sp_defense);
-      } else {
-        return null;
-      }
-
-      const attackStat = calculateActualStat(attackBase, false);
-      const defenseStat = calculateActualStat(defenseBase, false);
+      const moveType = getDamageMoveType(attacker, move);
+      const typeMultiplier = getMoveMultiplier(moveType, move.special_rule, defender);
       const power = getMovePower(move);
-      if (!power || !attackStat || !defenseStat) return null;
+      if (typeMultiplier === 0) {
+        return { min: 0, max: 0, ohkoChance: 0, ohkoCount: 0, rollCount: 16, typeMultiplier, power };
+      }
 
-      const stab = getStab(attacker, move.type);
-      const modifierWithoutRandom = stab * typeMultiplier;
-      const baseDamage = Math.floor(Math.floor(Math.floor(((Math.floor((2 * SETTINGS.level) / 5) + 2) * power * attackStat) / defenseStat) / 50) + 2);
+      const defenderHp = calculateActualStat(defender.hp, true);
+      const { attack, defense } = getDamageBases(attacker, defender, move);
+      const attackStat = calculateActualStat(attack);
+      const defenseStat = calculateActualStat(defense);
+      const stab = getStab(attacker, moveType);
+      const levelFactor = Math.floor(2 * SETTINGS.level / 5) + 2;
+      const baseDamage = Math.floor(Math.floor(levelFactor * power * attackStat / defenseStat) / 50) + 2;
+      const beforeRandom = move.special_rule === 'always_crit' ? Math.floor(baseDamage * 1.5) : baseDamage;
       const rolls = [];
       for (let r = 85; r <= 100; r++) {
-        rolls.push(Math.max(1, Math.floor(baseDamage * modifierWithoutRandom * r / 100)));
+        const randomDamage = Math.floor(beforeRandom * r / 100);
+        // タイプ一致の五捨五超入は、倍率が1または1.5なら切り捨てと同じ。
+        const stabDamage = Math.floor(randomDamage * stab);
+        rolls.push(Math.max(1, Math.floor(stabDamage * typeMultiplier)));
       }
       const percents = rolls.map(v => v / defenderHp * 100);
       const ohkoCount = rolls.filter(v => v >= defenderHp).length;
@@ -137,5 +155,5 @@
 
 
   window.PokemonTool = window.PokemonTool || {};
-  Object.assign(window.PokemonTool, { getComboMultiplier, classifyPokemonDefense, classifyValues, calculateActualStat, getStab, getMovePower, getDamageUnsupportedReason, calculateDamagePercent });
+  Object.assign(window.PokemonTool, { getComboMultiplier, classifyPokemonDefense, classifyValues, calculateActualStat, getStab, getMovePower, getDamageMoveType, getDamageUnsupportedReason, calculateDamagePercent });
 })();
