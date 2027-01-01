@@ -16,6 +16,16 @@ node --test tests/core.test.js tests/update.test.js tests/damage.test.js tests/l
 
 GitHub Actionsの `.github/workflows/test.yml` でも同じ4ファイルを実行します。
 
+## 公開後の検証（2027年1月1日・日本時間）
+
+GitHub Pagesの[配信処理](https://github.com/miyagawa0330/pokemon-champions-tool/actions/runs/53083535108)は `286b76c` で成功しました。[更新版](https://miyagawa0330.github.io/pokemon-champions-tool/)12ファイルと[旧版](https://miyagawa0330.github.io/pokemon-champions-tool/previous/)11ファイルがそれぞれ保存済みの内容と一致しました。旧版の静的な案内文が先に表示されるため、テストでは検索候補の読み込み完了を待ちます。
+
+公開URLでもPlaywrightのWebKit・Chromiumで390px幅の5機能と旧版への移動を確認し、375px幅で「めがひーどらん」の候補をタップして特性の表示も確認しました。iPhone実機でのSafariやホーム画面からの起動は未検証です。WebKitを導入した環境では以下のコマンドで再確認できます。
+
+```sh
+python3 tests/browser_smoke.py --webkit --url https://miyagawa0330.github.io/pokemon-champions-tool/
+```
+
 ## ブラウザー操作
 
 ```sh

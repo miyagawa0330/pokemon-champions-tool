@@ -173,8 +173,8 @@ def exercise(browser, url, viewport):
     expect(page.locator('#dataNotice')).to_contain_text('保存版（現行ルールは未確認）')
     page.locator('a[href="previous/index.html"]').click()
     expect(page.locator('#dataNotice')).to_contain_text('現レギュレーションと適用期間：未確認')
-    assert page.locator('#pokemonNames option').count() == 351
-    assert page.locator('#moveNames option').count() == 515
+    expect(page.locator('#pokemonNames option')).to_have_count(351)
+    expect(page.locator('#moveNames option')).to_have_count(515)
     page.locator('#searchName').fill('げんがー')
     page.locator('#searchName').press('Enter')
     expect(page.locator('#searchResult .poke-name').first).to_have_text('ゲンガー')
