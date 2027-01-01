@@ -352,7 +352,8 @@
       input.addEventListener('compositionend', () => update());
       input.addEventListener('focus', () => update());
 
-      box.addEventListener('pointerdown', event => {
+      // 候補リストを指でスクロールしただけでは選択しない。
+      box.addEventListener('click', event => {
         const button = event.target.closest('.suggestion-btn');
         if (!button) return;
         event.preventDefault();
@@ -378,13 +379,19 @@
       document.getElementById('damageBtn').addEventListener('click', renderDamage);
       document.getElementById('moveSearchBtn').addEventListener('click', renderMoveSearch);
 
-      document.getElementById('searchName').addEventListener('keydown', e => { if (e.key === 'Enter') renderPokemonSearch(); });
-      document.getElementById('compareA').addEventListener('keydown', e => { if (e.key === 'Enter') compareTwoPokemon(); });
-      document.getElementById('compareB').addEventListener('keydown', e => { if (e.key === 'Enter') compareTwoPokemon(); });
-      document.getElementById('attackerName').addEventListener('keydown', e => { if (e.key === 'Enter') renderDamage(); });
-      document.getElementById('defenderName').addEventListener('keydown', e => { if (e.key === 'Enter') renderDamage(); });
-      document.getElementById('moveName').addEventListener('keydown', e => { if (e.key === 'Enter') renderDamage(); });
-      document.getElementById('moveSearchName').addEventListener('keydown', e => { if (e.key === 'Enter') renderMoveSearch(); });
+      const enterActions = {
+        searchName: renderPokemonSearch, compareA: compareTwoPokemon, compareB: compareTwoPokemon,
+        attackerName: renderDamage, defenderName: renderDamage, moveName: renderDamage,
+        moveSearchName: renderMoveSearch
+      };
+      for (const [id, action] of Object.entries(enterActions)) {
+        document.getElementById(id).addEventListener('keydown', event => {
+          // Safariでは変換確定時にisComposingが先にfalseになることがある。
+          if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+          hideAllSuggestions();
+          action();
+        });
+      }
 
       setupAutocomplete('searchName', searchPokemonByName, 'pokemon');
       setupAutocomplete('compareA', searchPokemonByName, 'pokemon');

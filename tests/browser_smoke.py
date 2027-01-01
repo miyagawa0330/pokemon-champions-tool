@@ -13,12 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', help='Also check an already running split application')
 parser.add_argument('--file', action='store_true', help='Use file URLs instead of a temporary HTTP server')
+parser.add_argument('--webkit', action='store_true', help='Run in Playwright WebKit instead of Chromium')
 parser.add_argument('--browser', help='Optional Chromium executable path')
 args = parser.parse_args()
 
 
 def exercise(browser, url, viewport):
-    page = browser.new_page(viewport=viewport)
+    mobile = viewport['width'] < 720
+    page = browser.new_page(viewport=viewport, is_mobile=mobile, has_touch=mobile)
     errors = []
     failed = []
     page.on('pageerror', lambda e: errors.append(str(e)))
@@ -46,9 +48,14 @@ def exercise(browser, url, viewport):
 
     snapshot('initial')
     page.locator('#searchName').fill('げんがー')
+    page.locator('#searchName').dispatch_event('keydown', {'key': 'Enter', 'isComposing': True})
+    expect(page.locator('#searchResult')).to_be_empty()
     suggestion = page.locator('.suggestion-btn[data-name="ゲンガー"]')
     expect(suggestion).to_be_visible()
-    suggestion.click()
+    if mobile:
+        suggestion.tap()
+    else:
+        suggestion.click()
     page.locator('#searchBtn').click()
     expect(page.locator('#searchResult .poke-name').first).to_have_text('ゲンガー')
     expect(page.locator('#searchResult')).to_contain_text('500')
@@ -164,6 +171,13 @@ def exercise(browser, url, viewport):
     page.clock.set_fixed_time('2027-03-03T11:00:00+09:00')
     page.reload()
     expect(page.locator('#dataNotice')).to_contain_text('保存版（現行ルールは未確認）')
+    page.locator('a[href="previous/index.html"]').click()
+    expect(page.locator('#dataNotice')).to_contain_text('現レギュレーションと適用期間：未確認')
+    assert page.locator('#pokemonNames option').count() == 351
+    assert page.locator('#moveNames option').count() == 515
+    page.locator('#searchName').fill('げんがー')
+    page.locator('#searchName').press('Enter')
+    expect(page.locator('#searchResult .poke-name').first).to_have_text('ゲンガー')
     assert not errors, errors
     assert not failed, failed
     page.close()
@@ -182,14 +196,14 @@ if not args.file:
 
 with sync_playwright() as p:
     executable = args.browser or ('/usr/bin/chromium' if Path('/usr/bin/chromium').exists() else p.chromium.executable_path)
-    browser = p.chromium.launch(executable_path=executable, headless=True)
+    browser = p.webkit.launch(headless=True) if args.webkit else p.chromium.launch(executable_path=executable, headless=True)
     for width, height in [(1280, 900), (390, 844)]:
         viewport = {'width': width, 'height': height}
         current = exercise(browser, ((ROOT / 'index.html').as_uri() if args.file else base_url + '/index.html'), viewport)
         assert len(current) == 7
         print(f'PASS: {width}px, all five features, M-D data, expiry, calculation limits, no JavaScript/resource errors', flush=True)
     if args.url:
-        exercise(browser, args.url, {'width': 1280, 'height': 900})
+        exercise(browser, args.url, {'width': 390, 'height': 844})
         print('PASS: HTTP startup and all five features', flush=True)
     browser.close()
 

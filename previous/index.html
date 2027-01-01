@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4f8fa3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ポケモンCH検索">
+  <title>ポケモンチャンピオンズ検索ツール</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-wrap">
+        <h1>ポケモンチャンピオンズ検索ツール</h1>
+      </div>
+      <div class="badge">データ読み込み中</div>
+    </header>
+
+    <nav class="tabs" aria-label="機能選択">
+      <button class="tab-btn active" data-tab="search">1 ポケモン名</button>
+      <button class="tab-btn" data-tab="compare">2 種族値比較</button>
+      <button class="tab-btn" data-tab="type">3 タイプ相性</button>
+      <button class="tab-btn" data-tab="damage">4 ダメージ計算</button>
+      <button class="tab-btn" data-tab="moveSearch">5 技検索</button>
+    </nav>
+
+    <aside class="card data-notice" id="dataNotice" aria-label="データの確認状況">
+      <strong>現レギュレーションと適用期間：未確認</strong>
+      <p>現環境への対応確認は未完了です。利用できるポケモンを断定する一覧ではありません。</p>
+    </aside>
+
+    <section id="search" class="panel active">
+      <div class="card">
+        <h2>ポケモン名</h2>
+        <label for="searchName">ポケモン名を入力</label>
+        <input id="searchName" list="pokemonNames" placeholder="例：ゲンガー、メガリザードンX" autocomplete="off">
+        <div class="action-row"><button class="action" id="searchBtn">検索</button></div>
+        <div id="searchResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="compare" class="panel">
+      <div class="card">
+        <h2>種族値比較</h2>
+        <div class="grid two">
+          <div>
+            <label for="compareA">1匹目</label>
+            <input id="compareA" list="pokemonNames" placeholder="例：ゲンガー" autocomplete="off">
+          </div>
+          <div>
+            <label for="compareB">2匹目</label>
+            <input id="compareB" list="pokemonNames" placeholder="例：メガゲンガー" autocomplete="off">
+          </div>
+        </div>
+        <div class="action-row"><button class="action" id="compareBtn">比較</button></div>
+        <div id="compareResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="type" class="panel">
+      <div class="card">
+        <h2>タイプ相性</h2>
+        <label for="typeMode">検索方法</label>
+        <select id="typeMode">
+          <option value="attack">使用する技のタイプから検索</option>
+          <option value="defense">防御側のタイプから検索</option>
+        </select>
+        <label for="typeSelect">タイプ</label>
+        <select id="typeSelect"></select>
+        <div class="action-row"><button class="action" id="typeBtn">表示</button></div>
+        <div id="typeResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="damage" class="panel">
+      <div class="card">
+        <h2>ダメージ計算（簡易・目安）</h2>
+        <p class="calculation-notice">特性・道具・天候・能力ランクなどは反映しません。実戦の正確なダメージや勝敗の確率ではありません。</p>
+        <details class="calculation-details" id="calculationDetails">
+          <summary>計算する条件・計算しない条件</summary>
+          <p>計算するもの：固定条件の能力値、登録威力、物理／特殊、通常のタイプ一致1.5倍、タイプ相性、85〜100の16通りの乱数。アクロバットは道具なしで威力2倍、ボディプレス・イカサマ・サイコショックは参照する能力を切り替えます。</p>
+          <p>計算しないもの：実際に使う特性（てきおうりょくも含む）、道具、性格、天候、フィールド、能力ランク、急所、やけど、壁、ダブルバトルの複数対象補正、タイプ・威力・能力が変わる特殊効果など。個別の効果説明は計算には使いません。</p>
+          <p>変化技、威力が未確認の技、資料で確認した未対応の変動威力・連続攻撃・固定ダメージ・反射・一撃必殺技は計算しません。丸め処理を含め、ゲームの全仕様を再現した計算ではありません。</p>
+        </details>
+        <div class="grid three">
+          <div>
+            <label for="attackerName">攻撃側ポケモン</label>
+            <input id="attackerName" list="pokemonNames" placeholder="例：メガゲンガー" autocomplete="off">
+          </div>
+          <div>
+            <label for="defenderName">防御側ポケモン</label>
+            <input id="defenderName" list="pokemonNames" placeholder="例：カビゴン" autocomplete="off">
+          </div>
+          <div>
+            <label for="moveName">技</label>
+            <input id="moveName" list="moveNames" placeholder="例：シャドーボール" autocomplete="off">
+          </div>
+        </div>
+        <div class="action-row"><button class="action" id="damageBtn">計算</button></div>
+        <div id="damageResult" class="result"></div>
+      </div>
+    </section>
+
+    <section id="moveSearch" class="panel">
+      <div class="card">
+        <h2>技検索</h2>
+        <label for="moveSearchName">技名を入力</label>
+        <input id="moveSearchName" list="moveNames" placeholder="例：シャドーボール、10まんボルト" autocomplete="off">
+        <div class="action-row"><button class="action" id="moveSearchBtn">検索</button></div>
+        <div id="moveSearchResult" class="result"></div>
+      </div>
+    </section>
+
+    <datalist id="pokemonNames"></datalist>
+    <datalist id="moveNames"></datalist>
+    <p class="footer-note">データ確認状況を読み込んでいます。</p>
+  </div>
+
+  <script src="data/pokemon.js"></script>
+  <script src="data/moves.js"></script>
+  <script src="data/types.js"></script>
+  <script src="data/settings.js"></script>
+  <script src="data/review.js"></script>
+  <script src="js/verification.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

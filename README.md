@@ -4,9 +4,13 @@
 
 公式の参加一覧288枠を収録。検索ではイキリンコの色、メガシンカ、対戦中の姿を分けて383件を表示します。ポケモン名検索の「M-Dで覚える技」を開くと、その姿が覚えられる技がわかります。習得技520種と過去の参考技5種を区別しています。[調査記録](docs/CURRENT_ENVIRONMENT_RESEARCH.md)と[技の変更点](docs/MD_MOVES.md)もご覧ください。
 
+## iPhoneで開く
+
+Safariで[更新版を開く](https://miyagawa0330.github.io/pokemon-champions-tool/?v=md-20270101)と使えます。「共有」から「ホーム画面に追加」を選ぶと次回からアイコンで起動できます。画面下のリンクから[以前の公開版](https://miyagawa0330.github.io/pokemon-champions-tool/previous/)も開けます。
+
 ## Macで開く
 
-1. [更新版のページ](https://github.com/miyagawa0330/pokemon-champions-tool/tree/regulation-review-2027-01-01) を開きます。
+1. [更新版のページ](https://github.com/miyagawa0330/pokemon-champions-tool/tree/pages-md-2027-01-01) を開きます。
 2. ファイル一覧の上の「Code」→「Download ZIP」を選びます。
 3. Finderの「ダウンロード」で取得したZIPをダブルクリックします。
 4. 展開されたフォルダの `index.html` を右クリック→「このアプリケーションで開く」→「Safari」または「Google Chrome」を選びます。
@@ -45,4 +49,4 @@
 
 ## Codex＋Gitで継続管理する
 
-[管理の進め方と依頼文の例](docs/PROJECT_WORKFLOW.md) を用意しました。次回のCodexにも引き継ぐルールは `AGENTS.md`、未完了の作業は [作業一覧](docs/WORK_ITEMS.md) に記録しています。更新・機能追加・不具合修正は作業ブランチで行い、確認後に公開用の `main` にまとめる運用を推奨します。最初の合流とPages公開元の変更は未実施です。
+[管理の進め方と依頼文の例](docs/PROJECT_WORKFLOW.md) を用意しました。次回のCodexにも引き継ぐルールは `AGENTS.md`、未完了の作業は [作業一覧](docs/WORK_ITEMS.md) に記録しています。更新・機能追加・不具合修正は作業ブランチで行い、確認後に公開用の `main` にまとめる運用を推奨します。今回の公開用ブランチは `pages-md-2027-01-01` です。

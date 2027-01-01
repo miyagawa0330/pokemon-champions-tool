@@ -220,3 +220,11 @@
     .calculation-notice { padding: 12px; border-radius: 12px; }
     .calculation-details { margin: 12px 0 18px; font-size: 13px; }
     summary { cursor: pointer; font-weight: 700; }
+
+    /* 横向きの切り欠きとホームインジケータに重ならない余白。 */
+    .app {
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+    .footer-note a { display: inline-block; padding: 12px; color: var(--main-dark); }
