@@ -49,4 +49,4 @@ Safariで[更新版を開く](https://miyagawa0330.github.io/pokemon-champions-t
 
 ## Codex＋Gitで継続管理する
 
-[管理の進め方と依頼文の例](docs/PROJECT_WORKFLOW.md) を用意しました。次回のCodexにも引き継ぐルールは `AGENTS.md`、未完了の作業は [作業一覧](docs/WORK_ITEMS.md) に記録しています。更新・機能追加・不具合修正は作業ブランチで行い、確認後に公開用の `main` にまとめる運用を推奨します。今回の公開用ブランチは `pages-md-2027-01-01` です。
+[管理の進め方と依頼文の例](docs/PROJECT_WORKFLOW.md) を用意しました。次回のCodexにも引き継ぐルールは `AGENTS.md`、未完了の作業は [作業一覧](docs/WORK_ITEMS.md) に記録しています。更新・機能追加・不具合修正は作業ブランチで行い、確認後に公開用の `main` にまとめる運用を推奨します。M-D公開用に `pages-md-2027-01-01` を作成し、Pagesが参照する `current-environment-2026-10-12` に同じ版を反映します。旧版の保管先は [archive-public-2026-10-12](https://github.com/miyagawa0330/pokemon-champions-tool/tree/archive-public-2026-10-12) です。
